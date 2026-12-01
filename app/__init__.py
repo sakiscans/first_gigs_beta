@@ -8,13 +8,16 @@ def create_app(config_name="development"):
     app = Flask(__name__)
     app.config.from_object(config[config_name])
 
+    # load config 
     db.init_app(app)
     migrate.init_app(app, db, render_as_batch=True)
     login_manager.init_app(app)
     csrf.init_app(app)
 
-
+    #importing models from sql academy 
     from app import models
+    
+    # register blueprint 
     from app.main import bp as main_bp 
     app.register_blueprint(main_bp)
 
