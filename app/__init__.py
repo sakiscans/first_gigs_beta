@@ -4,6 +4,7 @@ from config import config
 from app.extensions import db, migrate, login_manager, csrf
 
 def create_app(config_name="development"): 
+    """create/configure firtgigs flask app """
     app = Flask(__name__)
     app.config.from_object(config[config_name])
 
