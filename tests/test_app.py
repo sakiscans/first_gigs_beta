@@ -20,10 +20,17 @@ def test_password_is_hashed(app): #pass
     assert user.check_password("snorlax123")
     assert not user.check_password("wrong")
 
-def test_seeker_req_dob(app): 
+def test_seeker_req_dob(app): # pass 
     user = User(email="l@example.com", role=User.ROLE_SEEKER)
     user.set_password("psyduck123")
     db.session.add(user)
     with pytest.raises(IntegrityError): 
         db.session.commit() #should raise integrity error because seeker must have dob
     db.session.rollback()
+
+def test_employer_no_need_dob(app): 
+    user = User(email="m@example.com", role=User.ROLE_EMPLOYER)
+    user.set_password("mewtwo123")
+    db.session.add(user)
+    db.session.commit()
+    assert user.age() is None 
