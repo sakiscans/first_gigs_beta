@@ -1,13 +1,19 @@
 from datetime import datetime, timezone, date
-
+from sqlalchemy import CheckConstraint
 from flask_login import UserMixin 
-
 from werkzeug.security import generate_password_hash, check_password_hash 
-
 from app.extensions import db, login_manager 
 
 class User(UserMixin, db.Model): 
     __tablename__ = "users"
+
+    __table_args__ = (
+        CheckConstraint(
+            "role != 'seeker' OR date_of_birth IS NOT NULL", 
+            name="ck_seeker_has_dob",
+        ),
+    )
+
     ROLE_SEEKER = "seeker"
     ROLE_EMPLOYER = "employer"
     ROLE_ADMIN = "admin"
@@ -29,6 +35,12 @@ class User(UserMixin, db.Model):
     def check_password(self, password): 
         return check_password_hash(self.password_hash, password) 
     
+    def age(self, on=None): 
+        if self.date_of_birth is None: 
+            return None 
+        on = on or date.today()
+        dob = self.date_of_birth 
+        return on.year - dob.year - ((on.month, on.day) < (dob.month, dob.day))
 
 @login_manager.user_loader 
 def load_user(user_id): 
