@@ -6,9 +6,9 @@
 
 <head> 
     <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, inital-scale=1"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1"> 
     <title>{% block title%} FirstGigs {% endblock %}</title>
-    <link rel="stylesheet" heef="{{url_for('static', filename='css/style.css')}}"> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> 
 </head>
 
 <body> 
@@ -21,7 +21,7 @@
     </header>
 
     <main class="container"> 
-        {% wuth messafes = get_flashed_messages(with_categories=true) %}
+        {% with messafes = get_flashed_messages(with_categories=true) %}
             {% for category, message in messages %}
                 <div class= "flash flash-{{ category }}" role="alert"> {{ message }} </div>
                 {% endfor %}
