@@ -1,18 +1,9 @@
 
-/*This is the most basic possible formatting. will be replaced once logic is put in, 
-according to branding colors/style, etc..
-honestly just in place for developer's sake, so that test sites aren't hard to look at, lol
+/*
+* FirstGigs sytlesheet. 
+* Follows Google HTML/CSS Style Guidelines: 2-space indentation, 
+* alphabetized declarations, and single quotes.
 */
 
-:root { --brand: #2563eb; --text: #1f2937; --bg: #f9fafb; }
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; }
-.site-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: #fff; border-bottom: 1px solid #e5e7eb; }
-.brand { font-weight: 700; font-size: 1.25rem; color: var(--brand); text-decoration: none; }
-nav a { margin-left: 1rem; color: var(--text); text-decoration: none; }
-nav a:hover, nav a:focus { text-decoration: underline; }
-.container { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
-.flash { padding: .75rem 1rem; border-radius: 6px; margin-bottom: 1rem; background: #e0f2fe; }
-.flash-error { background: #fee2e2; }
-.flash-success { background: #dcfce7; }
-.site-footer { text-align: center; padding: 2rem 1rem; color: #6b7280; }
+/* Variables + Base */
+
