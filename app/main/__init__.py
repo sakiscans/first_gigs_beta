@@ -1,6 +1,6 @@
-from flask import Blueprint 
+from flask import Blueprint
 
 bp = Blueprint("main", __name__)
 
-#importing routes for decorators to work 
+# importing routes for decorators to work
 from app.main import routes

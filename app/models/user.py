@@ -1,15 +1,18 @@
-from datetime import datetime, timezone, date
-from sqlalchemy import CheckConstraint
-from flask_login import UserMixin 
-from werkzeug.security import generate_password_hash, check_password_hash 
-from app.extensions import db, login_manager 
+from datetime import UTC, date, datetime
 
-class User(UserMixin, db.Model): 
+from flask_login import UserMixin
+from sqlalchemy import CheckConstraint
+from werkzeug.security import check_password_hash, generate_password_hash
+
+from app.extensions import db, login_manager
+
+
+class User(UserMixin, db.Model):
     __tablename__ = "users"
 
     __table_args__ = (
         CheckConstraint(
-            "role != 'seeker' OR date_of_birth IS NOT NULL", 
+            "role != 'seeker' OR date_of_birth IS NOT NULL",
             name="ck_seeker_has_dob",
         ),
     )
@@ -22,34 +25,37 @@ class User(UserMixin, db.Model):
     email = db.Column(db.String(255), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(255), nullable=False)
     role = db.Column(db.String(20), nullable=False)
-    date_of_birth = db.Column(db.Date, nullable=True) # we will enforce strict birthday lims alternatively, so employers wont crash. 
+    date_of_birth = db.Column(
+        db.Date, nullable=True
+    )  # we will enforce strict birthday lims alternatively, so employers wont crash.
     email_verified = db.Column(db.Boolean, default=False, nullable=False)
     is_active = db.Column(db.Boolean, default=True, nullable=False)
     created_at = db.Column(
-        db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False
+        db.DateTime, default=lambda: datetime.now(UTC), nullable=False
     )
 
-    def set_password(self, password): 
+    def set_password(self, password):
         self.password_hash = generate_password_hash(password)
 
-    def check_password(self, password): 
-        return check_password_hash(self.password_hash, password) 
-    
-    def age(self, on=None) -> int | None: 
-        """ Computes the user's name in years. 
+    def check_password(self, password):
+        return check_password_hash(self.password_hash, password)
 
-        Args: 
-            on: Data which computes the age. Defaults to today. 
+    def age(self, on=None) -> int | None:
+        """Computes the user's name in years.
 
-        Returns: 
+        Args:
+            on: Data which computes the age. Defaults to today.
+
+        Returns:
             The user's age in years, or None if no DOB stored.
         """
-        if self.date_of_birth is None: 
-            return None 
+        if self.date_of_birth is None:
+            return None
         on = on or date.today()
-        dob = self.date_of_birth 
+        dob = self.date_of_birth
         return on.year - dob.year - ((on.month, on.day) < (dob.month, dob.day))
 
-@login_manager.user_loader 
-def load_user(user_id): 
+
+@login_manager.user_loader
+def load_user(user_id):
     return db.session.get(User, int(user_id))
