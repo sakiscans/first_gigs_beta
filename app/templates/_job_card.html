@@ -1,0 +1,13 @@
+<article class="job-card"> 
+    <div class="job-main"> 
+        <h3>{{ job.title }}</h3>
+        <p class="job-meta"> 
+            {{ job.company }}
+            {% if job.verified %}
+            <span class="badge badge-verified">Verified</span>
+            {% endif %}
+        </p>
+        <p class="job-meta">{{ job.pay }} * {{ job.position }} * {{ job.type }}</p>
+        <p class="job-meta">{{ job.location }} * {{ job.schedule }}</p>
+        <span class="badge badge-age">Ages {{ job.min_age }}+</span>
+        </div>
