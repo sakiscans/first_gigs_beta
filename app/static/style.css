@@ -191,3 +191,75 @@
     text-decoration: underline; 
  }
 
+ /* Search Bar */ 
+
+ .search-bar {
+    display: flex; 
+    gap: 0.5 rem; 
+    margin: 0 auto 1rem; 
+    max-width: 640px;
+ }
+
+ .search-bar input{
+    border: 1px solid var(--border); 
+    border-radius: 999px; 
+    flex: 1; 
+    font: inherit; 
+    padding: 0.8rem 1rem;
+ }
+
+.search-bar input[type='text'] {
+    max-width: 130px; 
+}
+
+/* Job Cards */ 
+
+.job-list {
+    display: grid; 
+    gap: 1rem; 
+    margin: 1rem 0; 
+}
+
+.job-card {
+    background: var(--card); 
+    border: 1px solid var(--border); 
+    border-left: 4px solid var(--orange); 
+    border-radius: var(--radius); 
+    box-shadow: 0 2px 8px rgba(31, 58, 104, 0.06); 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 1rem; 
+    justify-content: space-between; 
+    padding: 1.25rem;
+}
+
+.job-card h3 {
+    color: var(--navy); 
+    margin: 0 0 0.25rem; 
+}
+
+.job-meta {
+    color: var(--muted); 
+    font-size: 0.95rem; 
+    margin: 0.1rem 0; 
+}
+
+.job-actions {
+    align-items: stretch; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 0.5rem; 
+    min-width: 130px; 
+}
+
+.report-link {
+    color: var(--muted); 
+    font-size: 0.8rem; 
+    text-align: center; 
+}
+
+.result-count {
+    color: var(--muted); 
+    margin: 0; 
+}
+
