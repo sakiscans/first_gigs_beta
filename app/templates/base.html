@@ -1,47 +1,46 @@
-{# keep things simple , then polish #}
-
-
-<!DOCTYPE html> 
+<!doctype html> 
 <html lang="en"> 
-
 <head> 
     <meta charset="UTF-8"> 
     <meta name="viewport" content="width=device-width, initial-scale=1"> 
-    <title>{% block title%} FirstGigs {% endblock %}</title>
+    <title>{% block title%}FirstGigs{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='img/logo.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> 
+    <script src="{{ url_for('static', filename='prototype.js') }}" defer></script>"
 </head>
-
 <body> 
     <header class="site-header">
         <div class="header-inner"> 
-        <a class="brand" href="{{url_for('main.index')}}" >
-            <img src="{{ url_for('static', filename='img/logo.png')}}" alt="Firstgigs" class="logo">
+        <a class="brand" href="{{url_for('main.index') }}">
+            <img class="logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="Firstgigs">
         </a>
-
-        <nav aria-label="Main Navigation" class="nav"> 
+        <nav class="nav" aria-label="Main Navigation"> 
             {% block nav %}
-            <a href="{{ url_for('main.index')}}">Home</a>
+            <a href="{{ url_for('main.index') }}">Home</a>
             <a href="#">About</a>"
-            <a href="{{ url_for('main.register')}}">For Employers</a>"
-            <a href ="{{url_for('main.login')}}">Log in</a>
-            <a class="btn btn-primary btn-small" href="{{ url_for('main.register')}}">Sign up</a>"
+            <a href="{{ url_for('main.register') }}">For Employers</a>"
+            <a href ="{{url_for('main.login') }}">Log in</a>
+            <a class="btn btn-primary btn-small" href="{{ url_for('main.register') }}">Sign up</a>"
             {% endblock %}
         </nav>
     </div>
     </header>
 
+    <main>
     <div class="container"> 
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% for category, message in messages %}
-                <div class= "flash flash-{{ category }}" role="alert"> {{ message }} </div>
+                <div class= "flash flash-{{ category }}" role="alert"> {{ message }}</div>
                 {% endfor %}
         {% endwith %}
+        </div>
+
         {% block content %} {% endblock %}
     </main>
 
 
 <footer class="site-footer">
-    <p> &copy; 2026 FirstGigs. motto, or smth</p>
+    <p> &copy; 2026 FirstGigs</p>
 </footer> 
 </body>
 </html>
