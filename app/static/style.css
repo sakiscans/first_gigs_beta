@@ -92,4 +92,18 @@
     color: #fff; 
  }
 
+ /* Footer */ 
+
+ .site-footer {
+    background: var(--navy); 
+    color: #fff; 
+    margin-top: 3rem; 
+    padding: 1.5rem 1rem; 
+    text-align: center; 
+ }
+
+ .site-footer p{
+    margin: 0; 
+ }
+
  
