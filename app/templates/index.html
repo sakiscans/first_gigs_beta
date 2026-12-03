@@ -1,5 +1,16 @@
 {% extends "base.html" %}
 {% block content %}
-<h1> find your firstgig, etc..</h1>
-<p> firstgigs connects you with first gig, etc. </p>
+<section class="hero">
+<div class="container">
+<h1>Find your <span class="accent"> first gig.</span></h1>
+<p class="lead">Local entry-level jobs for young people.</p>
+<form class="search-bar" role="search" data-prototype> 
+    <label class="sr-only" for="q">Search jobs</label>
+    <input id="q" type="search" placeholder="Job title or keyword">
+    <label class="sr-only" for="zip">ZIP code</label>
+    <input id="zip" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP code">
+    <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+</div>
+</section>
 {% endblock %}
