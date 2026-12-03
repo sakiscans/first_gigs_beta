@@ -7,3 +7,18 @@
 
 /* Variables + Base */
 
+:root {
+    --bg: #fafafa; 
+    --border: #e5e7eb; 
+    --card: #fff; 
+    --muted: #6b7280; 
+    --navy: #1f3a68; 
+    --orange: #f47c2c; 
+    --orange-dark: #d9651a; 
+    --radius: 12px; 
+    --text: #1f2937; 
+}
+
+* {
+    box-sizing: border-box; 
+}
