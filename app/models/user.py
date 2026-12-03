@@ -35,7 +35,15 @@ class User(UserMixin, db.Model):
     def check_password(self, password): 
         return check_password_hash(self.password_hash, password) 
     
-    def age(self, on=None): 
+    def age(self, on=None) -> int | None: 
+        """ Computes the user's name in years. 
+
+        Args: 
+            on: Data which computes the age. Defaults to today. 
+
+        Returns: 
+            The user's age in years, or None if no DOB stored.
+        """
         if self.date_of_birth is None: 
             return None 
         on = on or date.today()
