@@ -13,4 +13,14 @@
     </form>
 </div>
 </section>
+
+<section class="container"> 
+    <h2>Gigs for you</h2>
+    <div class="job-list"> 
+        {% for job in jobs %}
+        {% include "_job_card.html" %}
+        {% endfor %}
+    </div>
+    <p><a href="{{ url_for('main.jobs') }}">See all jobs</a></p>
+</section>
 {% endblock %}
