@@ -32,9 +32,64 @@
  }
 
  h1, 
- h2{
+ h2 {
     color: var(--navy); 
     line-height: 1.2; 
  }
 
  /* Layout */ 
+
+ .container {
+    margin: 0 auto; 
+    max-width: 1040px; 
+    padding: 0 1rem; 
+ }
+
+ .page {
+    padding-top: 2rem; 
+ }
+
+ /* Header and Nav */ 
+
+ .site-header {
+    background: #fdfdfd; 
+    border-bottom: 3px solid var(--orange);
+    position: sticky; 
+    top: 0; 
+    z-index: 10; 
+ }
+
+ .header-inner {
+    align-items: center; 
+    display: flex; 
+    justify-content: space-between; 
+    margin: 0 auto; 
+    max-width: 1040px; 
+    padding: 0.6rem 1rem; 
+ }
+
+ .logo {
+    display: block; 
+    height: 44px; 
+    width: auto; 
+ }
+
+ .nav a {
+    color: var(--navy); 
+    font-weight: 600; 
+    margin-left: 1.25rem; 
+    text-decoration: none; 
+ }
+
+ .nav a:hover, 
+ .nav a:focus {
+    color: var(--orange); 
+ }
+
+ .nav .btn-primary, 
+ .nav .btn-primary:hover, 
+ .nav .btn-primary:focus {
+    color: #fff; 
+ }
+
+ 
