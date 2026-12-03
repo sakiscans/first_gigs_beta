@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Find Jobs | FirstGigs{% endblock %}
+
+{% block nav %}{% include "_app_nav.html" %}{% endblock %}
+
+{% block content %}
+  <section class="container page">
+    <form class="search-bar" role="search" data-prototype>
+      <label class="sr-only" for="q">Search jobs</label>
+      <input id="q" type="search" placeholder="Job title or keyword">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    <div class="filters" aria-label="Filters"> 
+        <label class="chip"><input type="checkbox" checked> Ages I qualify for</label>
+        <label class="chip"><input type="checkbox">Part-time</label>
+        <label class="chip"><input type="checkbox"> No experience needed</label>
+        <label class="chip"><input type="checkbox"> Within 5 miles</label>
+        <button class="link-button" type="button">Clear filters</button>
+    </div>
+
+<p class="results-count">{{ jobs|length }} jobs found</p>
+<div class="job-list">
+    {% for job in jobs %}
+    {% include "_job_card.html" %}
+    {% endfor %}
+</div>
+</section>
+{% endblock %}
