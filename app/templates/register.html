@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Sign up | FirstGigs{% endblock %}
+
+{% block content %}
+  <div class="form-card">
+    <h1>Create your account</h1>
+    <form data-prototype>
+      <fieldset class="role-choice">
+        <legend>I am a...</legend>
+        <label><input type="radio" name="role" value="seeker" checked> Job seeker</label>
+        <label><input type="radio" name="role" value="employer"> Employer</label>
+      </fieldset>
