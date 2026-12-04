@@ -9,18 +9,20 @@ from app.extensions import db, login_manager
 
 class User(UserMixin, db.Model):
     """Account options on FirstGigs: job seeker, employer, admin.
-    Attributes: 
-        email: Unique, lowercase login 
-        role: ROLE_SEEKER (job seeker), ROLE_EMPLOYER (employer), ROLE_ADMIN (admin). 
-        date_of_birth: Required for seekers only. 
+
+    Attributes:
+        email: Unique, lowercase login
+        role: ROLE_SEEKER (job seeker), ROLE_EMPLOYER (employer), ROLE_ADMIN (admin).
+        date_of_birth: Required for seekers only.
         terms_accepted_at: The time when a user accepts the terms of service.
-        deletion_requested_at: The time a user requests to delete their account. 
+        deletion_requested_at: The time a user requests to delete their account.
     """
 
     __tablename__ = "users"
     __table_args__ = (
         CheckConstraint(
-            "role IN ('seeker', 'employer', 'admin')", name="ck_seeker_role",
+            "role IN ('seeker', 'employer', 'admin')",
+            name="ck_seeker_role",
         ),
         CheckConstraint(
             "role != 'seeker' OR date_of_birth IS NOT NULL",
@@ -36,9 +38,7 @@ class User(UserMixin, db.Model):
     email = db.Column(db.String(255), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(255), nullable=False)
     role = db.Column(db.String(20), nullable=False)
-    date_of_birth = db.Column(
-        db.Date, nullable=True
-    )  # we will enforce strict birthday lims alternatively, so employers wont crash.
+    date_of_birth = db.Column(db.Date, nullable=True)
     email_verified = db.Column(db.Boolean, default=False, nullable=False)
     is_active = db.Column(db.Boolean, default=True, nullable=False)
     created_at = db.Column(
@@ -46,22 +46,21 @@ class User(UserMixin, db.Model):
     )
 
     def set_password(self, password) -> None:
-        """Hashes + stores password. 
-        
-        Args: 
-            password: plain-text. Never stored. 
+        """Hashes + stores password.
+
+        Args:
+            password: plain-text. Never stored.
         """
         self.password_hash = generate_password_hash(password)
 
     def check_password(self, password) -> bool:
-        """
-        Checks password against stored hash. 
-        
-        Args: 
-            password: plain-text password to check. 
-        
-        Returns: 
-            True = If the password matches the hash. 
+        """Checks password against stored hash.
+
+        Args:
+            password: plain-text password to check.
+
+        Returns:
+            True = If the password matches the hash.
         """
         return check_password_hash(self.password_hash, password)
 
@@ -83,12 +82,12 @@ class User(UserMixin, db.Model):
 
 @login_manager.user_loader
 def load_user(user_id: str) -> User | None:
-    """Loads a user for Flask-Login. 
-    
-    Args: 
-        user_id: User's ID. String from session. 
-    
-    Returns: 
+    """Loads a user for Flask-Login.
+
+    Args:
+        user_id: User's ID. String from session.
+
+    Returns:
         Corresponding user if exists, None, alternatively.
     """
     return db.session.get(User, int(user_id))

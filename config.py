@@ -1,6 +1,8 @@
 """Configuration for each enviornment in the application."""
-from datetime import timedelta 
+
+from datetime import timedelta
 import os
+
 from dotenv import load_dotenv
 
 basedir = os.path.abspath(os.path.dirname(__file__))
