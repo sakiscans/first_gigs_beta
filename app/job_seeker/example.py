@@ -1,1 +1,1 @@
-# profile/dashboard/appilcations/status of said applications 
+# profile/dashboard/appilcations/status of said applications

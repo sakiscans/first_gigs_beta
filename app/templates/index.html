@@ -1,24 +1,26 @@
-<!doctype html> 
-<html lang="en"> 
-    <head> 
-        <meta charset="utf-8">
-        <title> Log in | FirstGigs</title>
-        </head>
-        <body>
-            <h1> Log in to FirstGigs</h1>
-            <form method="post" action = "{{ url_for('login)'}}">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="username" required> 
-                <label for="password">Password</label>
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+<div class="container">
+<h1>Find your <span class="accent"> first gig.</span></h1>
+<p class="lead">Local entry-level jobs for young people.</p>
+<form class="search-bar" role="search" data-prototype> 
+    <label class="sr-only" for="q">Search jobs</label>
+    <input id="q" type="search" placeholder="Job title or keyword">
+    <label class="sr-only" for="zip">ZIP code</label>
+    <input id="zip" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP code">
+    <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+</div>
+</section>
 
-                <input id="password"> name="password" type="password"
-                autocomplete="current-password" required> 
-
-                <button type="submit"> Log in </button>
-
-            </form>
-
-
-        </body>
-
-        </html>
+<section class="container"> 
+    <h2>Gigs for you</h2>
+    <div class="job-list"> 
+        {% for job in jobs %}
+        {% include "_job_card.html" %}
+        {% endfor %}
+    </div>
+    <p><a href="{{ url_for('main.jobs') }}">See all jobs</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 80 
+target-version = "py312" 
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "D", "UP"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+"migrations/*" = ["D", "E501"]

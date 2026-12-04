@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %} My Profile | FirstGigs{% endblock %}
+{% block nav %}{% include "_app_nav.html" %} {% endblock %}
+{% block content %}
+<div class="form-card form wide">
+    <h1>My Profile</h1>
+    <p class="hint">
+        Fill this in at your own pace. Employers see only what you choose to share.
+    </p>
+    <form data-prototype>
+        <label for="display">Display name</label>
+        <input id="display" type="text" placeholder="e.g. Jane Doe"> 
+        <label for="intro">About you</label>
+        <textarea id="intro" rows="3" placeholder="A short intro for employers"></textarea>
+
+        <fieldset>
+            <legend>Availability</legend>
+            <div class="chips">
+                {% for day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] %}
+                <label class="chip"><input type="checkbox"> {{ day }}</label>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        <label for="skills">Skills and strengths</label>
+        <input id="skills" type="text" placeholder="Teamwork, Leadership, Housesitting...">
+        <label for="langs">Languages spoken</label>
+        <input id="langs" type="text" placeholder="English, Spanish"> 
+
+        <label for="permit">Work permit / working papers</label>
+        <select id="permit"> 
+            <option>I have working papers.</option>
+            </select>
+
+        <label for="resume">Résumé <span class="optional">(optional)</span></label>
+        <input id="resume" type="file" accept=".pdf, .doc, .docx">
+        <button class="btn btn-primary" type="submit">Save profile</button>
+    </form>
+</div>
+{% endblock %}

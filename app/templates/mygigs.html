@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}My Gigs | FirstGigs{% endblock %}
+
+{% block nav %}{% include "_app_nav.html" %}{% endblock %}
+
+{% block content %}
+<section class="container page"> 
+    <h1>My Gigs</h1>
+    <p class="hint">Track the jobs you've applied to.</p>
+    <div class="job-list"> 
+        {% for job in jobs %}
+        <article class="job-card">
+            <div class="job-main"> 
+                <h3>{{ job. title }}</h3>
+                <p class="job-meta"> {{ job.company }} * Applied on DATE</p>
+            </div>
+            <div class="job-actions">
+                {% if loop.first %}
+                <span class="badge badge status-review">Under review</span>
+                {% else %}
+                <span class="badge badge-status-interview">Interview requested</span>
+                {% endif %}
+                <button class="link-button" type="button">Withdraw</button>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    </section>
+    {% endblock %}
