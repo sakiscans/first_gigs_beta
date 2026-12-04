@@ -8,17 +8,24 @@ from app.extensions import db, login_manager
 
 
 class User(UserMixin, db.Model):
-    __tablename__ = "users"
+    """Account options on FirstGigs: job seeker, employer, admin.
+    Attributes: 
+        email: Unique, lowercase login 
+        role: ROLE_SEEKER (job seeker), ROLE_EMPLOYER (employer), ROLE_ADMIN (admin). 
+        date_of_birth: Required for seekers only. 
+        terms_accepted_at: The time when a user accepts the terms of service.
+        deletion_requested_at: The time a user requests to delete their account. 
+    """
 
+    __tablename__ = "users"
     __table_args__ = (
         CheckConstraint(
-            "role IN ('seeker', 'employer', 'admin')",
-            name="ck_seeker_role",
+            "role IN ('seeker', 'employer', 'admin')", name="ck_seeker_role",
         ),
         CheckConstraint(
             "role != 'seeker' OR date_of_birth IS NOT NULL",
             name="ck_seeker_has_dob",
-        ) 
+        ),
     )
 
     ROLE_SEEKER = "seeker"
@@ -38,10 +45,24 @@ class User(UserMixin, db.Model):
         db.DateTime, default=lambda: datetime.now(UTC), nullable=False
     )
 
-    def set_password(self, password):
+    def set_password(self, password) -> None:
+        """Hashes + stores password. 
+        
+        Args: 
+            password: plain-text. Never stored. 
+        """
         self.password_hash = generate_password_hash(password)
 
-    def check_password(self, password):
+    def check_password(self, password) -> bool:
+        """
+        Checks password against stored hash. 
+        
+        Args: 
+            password: plain-text password to check. 
+        
+        Returns: 
+            True = If the password matches the hash. 
+        """
         return check_password_hash(self.password_hash, password)
 
     def age(self, on=None) -> int | None:
@@ -61,7 +82,15 @@ class User(UserMixin, db.Model):
 
 
 @login_manager.user_loader
-def load_user(user_id):
+def load_user(user_id: str) -> User | None:
+    """Loads a user for Flask-Login. 
+    
+    Args: 
+        user_id: User's ID. String from session. 
+    
+    Returns: 
+        Corresponding user if exists, None, alternatively.
+    """
     return db.session.get(User, int(user_id))
 
 
