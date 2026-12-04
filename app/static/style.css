@@ -361,4 +361,72 @@
     outline: 3px solid rgba(244, 124, 44, 0.35);
 }
 
+.form-card fieldset { 
+    border: 0; 
+    margin: 1rem 0 0; 
+    padding: 0; 
+}
 
+.form-card legend {
+    color: var(--navy); 
+    font-weight: 600; 
+    padding: 0; 
+}
+
+.role-choice {
+    display: flex;
+    gap: 1.5rem; 
+}
+
+.form-card .role-choice label {
+    display: inline-flex;
+    font-weight: 500; 
+    gap: 0.4 rem; 
+}
+
+.form-card .chip {
+    color: var(--text); 
+    display: inline-flex; 
+    font-weight: 400; 
+    margin-top: 0; 
+}
+
+.form-card .switch-row, 
+.form-card .check-row {
+    align-items: center; 
+    display: flex; 
+    font-weight: 500; 
+    gap: 0.6rem; 
+}
+
+.form-card, .check-row {
+    align-items: flex-start; 
+}
+
+.row {
+    display: grid; 
+    gap: 1rem; 
+    grid-template-columns: 1fr 1fr; 
+}
+
+.hint {
+    color: var(--muted); 
+    font-size: 0.85rem; 
+    margin: 0.25rem 0 0; 
+}
+
+.optional {
+    color: var(--muted); 
+    font-weight: 400; 
+}
+
+.form-note {
+    color: var(--muted); 
+    text-align: center; 
+}
+
+.divider {
+    color: var(--muted); 
+    margin: 1rem 0 0; 
+    text-align: center; 
+}
