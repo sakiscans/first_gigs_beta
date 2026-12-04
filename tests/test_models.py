@@ -52,5 +52,5 @@ def test_duplicate_email_will_get_rejected(app):
         user.set_password("psyduck111")
         db.session.add(user)
     with pytest.raises(IntegrityError): 
-        db.session.commmit()
+        db.session.commit()
     db.session.rollback()
