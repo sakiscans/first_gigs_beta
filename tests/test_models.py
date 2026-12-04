@@ -44,3 +44,13 @@ def test_age_calculator(app):  # pass
     )
     assert user.age(on=date(2025, 6, 14)) == 14
     assert user.age(on=date(2025, 6, 15)) == 15
+
+
+def test_duplicate_email_will_get_rejected(app): 
+    for _ in range(2): 
+        user = User(email="snorlax@example.com", role=User.ROLE_EMPLOYER)
+        user.set_password("psyduck111")
+        db.session.add(user)
+    with pytest.raises(IntegrityError): 
+        db.session.commmit()
+    db.session.rollback()
