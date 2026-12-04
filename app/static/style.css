@@ -430,3 +430,21 @@
     margin: 1rem 0 0; 
     text-align: center; 
 }
+
+/* Messages */ 
+
+.flash { 
+    background: #e0f2fe; 
+    border-radius: 8px; 
+    margin: 1rem 0; 
+    padding: 0.75rem 1rem;
+}
+
+.flash-error {
+    background: #fee2e2;
+}
+
+.flash-success {
+    background: #dcfce7; 
+}
+
