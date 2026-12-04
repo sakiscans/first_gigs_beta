@@ -448,3 +448,53 @@
     background: #dcfce7; 
 }
 
+/* Utility */ 
+
+.sr-only {
+    clip: rect(0 0 0 0); 
+    height: 1px; 
+    overflow: hidden; 
+    position: absolute; 
+    white-space: nowrap; 
+    width: 1px;
+}
+
+/* Mobile */ 
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 2.5rem 0;
+    }
+
+    .job-actions {
+        flex-direction: row; 
+        width: 100%;
+    }
+
+    .logo {
+        height: 36px; 
+    }
+
+    .nav {
+        display: flex; 
+        flex-wrap: wrap; 
+        gap: 0.25rem;
+        justify-content: flex-end; 
+    }
+
+    .nav a {
+        margin-left: 0.75rem;
+    }
+
+    .row {
+        grid-template-columns: 1fr; 
+    }
+
+    .search-bar {
+        flex-wrap: wrap; 
+    }
+
+    .search-bar input[type='text']{
+        max-width: none; 
+    }
+}
