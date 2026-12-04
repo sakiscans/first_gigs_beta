@@ -12,9 +12,13 @@ class User(UserMixin, db.Model):
 
     __table_args__ = (
         CheckConstraint(
+            "role IN ('seeker', 'employer', 'admin')",
+            name="ck_seeker_role",
+        ),
+        CheckConstraint(
             "role != 'seeker' OR date_of_birth IS NOT NULL",
             name="ck_seeker_has_dob",
-        ),
+        ) 
     )
 
     ROLE_SEEKER = "seeker"
@@ -59,3 +63,8 @@ class User(UserMixin, db.Model):
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(User, int(user_id))
+
+
+terms_accepted_at = db.Column(db.DateTime, nullable=True)
+terms_version = db.Column(db.String(30), nullable=True)
+deletion_requested_at = db.Column(db.DateTime, nullable=True)
