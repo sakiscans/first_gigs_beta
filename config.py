@@ -30,6 +30,10 @@ class ProductionConfig(Config):
     DEBUG = False
     SECRET_KEY = os.environ.get("SECRET_KEY")
 
+class Config: 
+    MIN_SIGNUP_AGE = 14
+    SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me")
+
 
 config = {
     "development": DevelopmentConfig,
