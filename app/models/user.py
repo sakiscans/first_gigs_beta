@@ -4,6 +4,7 @@ from flask_login import UserMixin
 from sqlalchemy import CheckConstraint
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from app import age_groups 
 from app.extensions import db, login_manager
 
 
@@ -45,6 +46,10 @@ class User(UserMixin, db.Model):
         db.DateTime, default=lambda: datetime.now(UTC), nullable=False
     )
 
+    terms_accepted_at = db.Column(db.DateTime, nullable=True)
+    terms_version = db.Column(db.String(30), nullable=True)
+    deletion_requested_at = db.Column(db.DateTime, nullable=True)
+
     def set_password(self, password) -> None:
         """Hashes + stores password.
 
@@ -63,21 +68,35 @@ class User(UserMixin, db.Model):
             True = If the password matches the hash.
         """
         return check_password_hash(self.password_hash, password)
+    
+    def age(self, on: date | None = None) -> int | None: 
+        """Computes This user's age in whole years. 
 
-    def age(self, on=None) -> int | None:
-        """Computes the user's name in years.
+        Args: on: Current date. 
 
-        Args:
-            on: Data which computes the age. Defaults to today.
-
-        Returns:
-            The user's age in years, or None if no DOB stored.
+        Returns: 
+            Age in years, or None if DOB N/A.
         """
-        if self.date_of_birth is None:
+        if self.date_of_birth is None: 
             return None
-        on = on or date.today()
-        dob = self.date_of_birth
-        return on.year - dob.year - ((on.month, on.day) < (dob.month, dob.day))
+        return age_groups.calculate_age(
+            self.date_of_birth, on or date.today()
+        )
+    
+    def age_group(self, on: date | None = None) -> age_groups.AgeGroup | None:
+        """Organizes the user into corresponding age group. 
+        
+        Args: 
+            on: Current date 
+
+        Returns: 
+            user's appropriate AgeGroup, None if under 14 or DOB not provided. 
+        """
+        age = self.age(on)
+        if age is None: 
+            return None
+        return age_groups.age_group_for(age)
+
 
 
 @login_manager.user_loader
@@ -92,7 +111,3 @@ def load_user(user_id: str) -> User | None:
     """
     return db.session.get(User, int(user_id))
 
-
-terms_accepted_at = db.Column(db.DateTime, nullable=True)
-terms_version = db.Column(db.String(30), nullable=True)
-deletion_requested_at = db.Column(db.DateTime, nullable=True)
