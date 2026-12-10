@@ -5,8 +5,8 @@ import os
 
 from dotenv import load_dotenv
 
-basedir = os.path.abspath(os.path.dirname(__file__))
-load_dotenv(os.path.join(basedir, ".env"))
+_BASEDIR = os.path.abspath(os.path.dirname(__file__))
+load_dotenv(os.path.join(_BASEDIR, ".env"))
 
 
 class Config:
@@ -20,7 +20,7 @@ class Config:
     PERMANENT_SESSION_LIFETIME = timedelta(hours=8)
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me")
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL") or (
-        "sqlite:///" + os.path.join(basedir, "firstgigs.db")
+        "sqlite:///" + os.path.join(_BASEDIR, "firstgigs.db")
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
