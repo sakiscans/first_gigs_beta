@@ -1,10 +1,12 @@
+"""User account basic model"""
+
 from datetime import UTC, date, datetime
 
 from flask_login import UserMixin
 from sqlalchemy import CheckConstraint
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from app import age_groups 
+from app import age_groups
 from app.extensions import db, login_manager
 
 
@@ -68,35 +70,32 @@ class User(UserMixin, db.Model):
             True = If the password matches the hash.
         """
         return check_password_hash(self.password_hash, password)
-    
-    def age(self, on: date | None = None) -> int | None: 
-        """Computes This user's age in whole years. 
 
-        Args: on: Current date. 
+    def age(self, on: date | None = None) -> int | None:
+        """Computes This user's age in whole years.
 
-        Returns: 
+        Args: on: Current date.
+
+        Returns:
             Age in years, or None if DOB N/A.
         """
-        if self.date_of_birth is None: 
+        if self.date_of_birth is None:
             return None
-        return age_groups.calculate_age(
-            self.date_of_birth, on or date.today()
-        )
-    
-    def age_group(self, on: date | None = None) -> age_groups.AgeGroup | None:
-        """Organizes the user into corresponding age group. 
-        
-        Args: 
-            on: Current date 
+        return age_groups.calculate_age(self.date_of_birth, on or date.today())
 
-        Returns: 
-            user's appropriate AgeGroup, None if under 14 or DOB not provided. 
+    def age_group(self, on: date | None = None) -> age_groups.AgeGroup | None:
+        """Organizes the user into corresponding age group.
+
+        Args:
+            on: Current date
+
+        Returns:
+            user's appropriate AgeGroup, None if under 14 or DOB not provided.
         """
         age = self.age(on)
-        if age is None: 
+        if age is None:
             return None
         return age_groups.age_group_for(age)
-
 
 
 @login_manager.user_loader
@@ -110,4 +109,3 @@ def load_user(user_id: str) -> User | None:
         Corresponding user if exists, None, alternatively.
     """
     return db.session.get(User, int(user_id))
-
