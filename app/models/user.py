@@ -25,7 +25,7 @@ class User(UserMixin, db.Model):
     __table_args__ = (
         CheckConstraint(
             "role IN ('seeker', 'employer', 'admin')",
-            name="ck_seeker_role",
+            name="ck_user_role",
         ),
         CheckConstraint(
             "role != 'seeker' OR date_of_birth IS NOT NULL",
