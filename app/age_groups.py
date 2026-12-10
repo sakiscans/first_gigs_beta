@@ -49,3 +49,17 @@ def age_group_for(age: int) -> AgeGroup | None:
         return AgeGroup.TEEN_16_17
     if age >= 18: 
         return AgeGroup.ADULT
+
+def is_old_enough(age: int | None, minimum_age: int) -> bool: 
+    """Verifies user's age against Job's minimum requirement listing. 
+
+    Args: 
+        age: in whole years
+        minimum_age: job's minimum age
+    
+    Returns: 
+        True (if age is lnown and meets job's req.)
+
+    """
+
+    return age is not None and age >= minimum_age
