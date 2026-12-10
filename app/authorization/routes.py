@@ -1,1 +1,0 @@
-"""Registration, login, logout routes"""
