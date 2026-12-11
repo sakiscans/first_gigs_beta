@@ -16,11 +16,15 @@
         </a>
         <nav class="nav" aria-label="Main Navigation"> 
             {% block nav %}
+                {% if current_user.is_authenticated %}
+                    {% include "_app_nav.html" %}
+                {% else %}
             <a href="{{ url_for('main.index') }}">Home</a>
             <a href="#">About</a>
-            <a href="{{ url_for('main.register') }}">For Employers</a>
-            <a href ="{{url_for('main.login') }}">Log in</a>
-            <a class="btn btn-primary btn-small" href="{{ url_for('main.register') }}">Sign up</a>
+            <a href="{{ url_for('authorization.register') }}">For Employers</a>
+            <a href ="{{url_for('authorization.login') }}">Log in</a>
+            <a class="btn btn-primary btn-small" href="{{ url_for('authorization.register') }}">Sign up</a>
+            {% endif %}
             {% endblock %}
         </nav>
     </div>
