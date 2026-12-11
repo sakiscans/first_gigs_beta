@@ -1,36 +1,24 @@
 # wireframe, also fake data: DELETE later
 
 from flask import render_template
-
-from app.main import bp
-from app.main.sample_data import SAMPLE_JOBS
-
-
-@bp.route("/login")
-def login():
-    """Setup Prototype login page."""
-    return render_template("login.html")
-
-
-@bp.route("/register")
-def register():
-    """Setup prototype registration page."""
-    return render_template("register.html")
+from app import models 
+from app.authorization import decorators 
+from app.main import bp, sample_data
 
 
 @bp.route("/jobs")
-def jobs():
+def jobs() -> str:
     """Setup prototype job board"""
-    return render_template("jobs.html", jobs=SAMPLE_JOBS)
-
+    return render_template("jobs.html", jobs=sample_data.SAMPLE_JOBS)
 
 @bp.route("/mygigs")
-def mygigs():
+@decorators.role_required(models.User.ROLE_SEEKER)
+def mygigs() -> str:
     """Setup prototype application status tracker."""
-    return render_template("mygigs.html", jobs=SAMPLE_JOBS[:2])
-
+    return render_template("mygigs.html", jobs=sample_data.SAMPLE_JOBS[:2])
 
 @bp.route("/profile")
-def profile():
+@decorators.role_required(models.User.ROLE_SEEKER)
+def profile() -> str:
     """Setup protype profile page."""
     return render_template("profile.html")
