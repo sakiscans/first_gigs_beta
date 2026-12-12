@@ -1,5 +1,6 @@
 import datetime
 from app import age_groups 
+from app.age_groups import AgeGroup
 import pytest
 
 def test_age_counts_in_whole_years_when_calculated(): 
