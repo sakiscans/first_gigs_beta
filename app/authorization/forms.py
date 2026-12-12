@@ -83,6 +83,10 @@ def validate(self, extra_validators=None) -> bool:
     Age rules here, rather than validate_age_of_birth: 
     Optional() skips the method, for an empty field. 
 
+    Args: extra_validators: FlaskForm 
+
+    Returns: 
+        True, if the form is valid. 
     """
     valid = super().validate(extra_validators) 
     if (self.role.data != models.User.ROLE_SEEKER
@@ -95,5 +99,23 @@ def validate(self, extra_validators=None) -> bool:
         return False 
     return valid 
 
+def _date_of_birth_error(self) -> str| None:
+    """Checks the DOB. 
 
+    Returns: 
+        Error message, if not >14, or None in a valid case. 
+    """
+    born = self.date_of_birth.data 
+    if born is None: 
+        return "Date of birth is required"
+    
+    today = date.today() 
+    if born > today: 
+        return "Date of birth cannot be a future date."
+    minimum = current.app.config["MIN_SIGNUP_AGE"]
+
+    if age_groups.calculate_age(born, today) < minimum:
+        return f"You must be at least{minimum} years old to sign up."
+
+    return None 
 
