@@ -112,7 +112,7 @@ def _date_of_birth_error(self) -> str| None:
     today = date.today() 
     if born > today: 
         return "Date of birth cannot be a future date."
-    minimum = current.app.config["MIN_SIGNUP_AGE"]
+    minimum = current_app.config["MIN_SIGNUP_AGE"]
 
     if age_groups.calculate_age(born, today) < minimum:
         return f"You must be at least{minimum} years old to sign up."
