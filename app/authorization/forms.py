@@ -9,16 +9,21 @@ from wtforms import (
     RadioField, 
     StringField, 
     validators 
-
-
-
 )
 
 from app import age_groups, models 
 from app.extensions import db
 
 def _normalize_email(value: str | None) -> str | None: 
-    pass 
+    """ Strips whitespace/lowercases an entire email address. 
+
+    Args:  
+        value: Raw mail text, or None
+
+    Returns: 
+        Normalized email, or unchanged input if None. 
+    """
+    return value.strip().lower() if value else value 
 
 class RegistrationForm(FlaskForm): 
     "Sign up for SEEKERS and EMPLOYERS"
@@ -30,6 +35,8 @@ class RegistrationForm(FlaskForm):
         ], 
         default=models.User.ROLE_SEEKER, 
         validators=[validators.DataRequired()]
+
+    )
 
     email = StringField(
         "Email", 
@@ -54,6 +61,17 @@ class RegistrationForm(FlaskForm):
             validators.DataRequired(message="You must accept terms to continue.")
         ]
     )
+def validate_email(self,  field:StringField) -> None: 
+    """Rejects enmails already registered.
+    
+    """
+    existing = db.session.scalar(db.select(models.User).where(models.User.email == field.data))
+    if existing is not None: 
+        raise validators.ValidationError(
+            "An account with this email already exists."
+        )
+## forgot pw??
 
+def validate(self, extra_validators=None) -> bool: 
+    pass 
 
-    ),
