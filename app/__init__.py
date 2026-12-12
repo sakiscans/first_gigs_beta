@@ -1,9 +1,9 @@
 """Firstgigs application skeleton"""
-
 from flask import Flask
 from app import errors 
 from app.extensions import csrf, db, login_manager, migrate
 from config import config
+
 
 
 def create_app(config_name="development"):
