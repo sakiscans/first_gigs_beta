@@ -30,6 +30,19 @@ def _is_safe_next(target: str | None) -> bool:
     parts = urlsplit(target)
     return not parts.scheme and not parts.netloc
 
+def _home_for(user: models.User) -> str: 
+    """Returns the landing URL for logged in user. 
+
+    Args: 
+        user: Who just logged in.
+    
+    Returns: 
+        URL that gets sent to them 
+    """
+    if user.role == models.User.ROLE_SEEKER: 
+        return url_for("main.jobs")
+    return url_for("main.index")
+
 #@bp.route("/")
 
 
