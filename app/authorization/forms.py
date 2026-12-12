@@ -16,3 +16,44 @@ from wtforms import (
 
 from app import age_groups, models 
 from app.extensions import db
+
+def _normalize_email(value: str | None) -> str | None: 
+    pass 
+
+class RegistrationForm(FlaskForm): 
+    "Sign up for SEEKERS and EMPLOYERS"
+    role = RadioField(
+        "I am a...", 
+        choice=[
+            (models.User.ROLE_SEEKER, "Job seeker"), 
+            (models.User.ROLE_EMPLOYER, "Employer"), 
+        ], 
+        default=models.User.ROLE_SEEKER, 
+        validators=[validators.DataRequired()]
+
+    email = StringField(
+        "Email", 
+        filters=[_normalize_email], 
+        validators=[
+                validators.DataRequired(), 
+                validators.Email(), 
+                validators.Length(max=255), 
+                    ], 
+    )
+    password = PasswordField(
+        "Password", 
+        validators=[validators.DataRequired(), validators.Length(8, 128)], 
+    )
+
+    date_of_birth = DateField(
+        "Date of birth", validators=[validators.Optional()]
+    )
+    terms = BooleanField(
+        "I confirm I am at least 14 years old, that the information entered is accurate, and that I agree to the Terms of Service and Privacy Policy.", 
+        validators=[
+            validators.DataRequired(message="You must accept terms to continue.")
+        ]
+    )
+
+
+    ),
