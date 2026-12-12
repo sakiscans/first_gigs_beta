@@ -43,6 +43,32 @@ def _home_for(user: models.User) -> str:
         return url_for("main.jobs")
     return url_for("main.index")
 
+@bp.route("/register", methods=["GET", "POST"])
+def register() -> str | Response: 
+    """Display/processes sign up form
+
+    NOTE: Seekers require a DOB. Employers do not have a stored DOB. 
+    """
+    if current_user.is_authenticated: 
+        return redirect(_home_for(current_user))
+    form = forms.RegistrationForm()
+    if form.validate_on_submit(): 
+        user = models.User(email=form.email.data, role=form.role.data)
+        if user.role == models.user.ROLE_SEEKER: 
+            user.date_of_birth = form.date_of_birth.data
+        user.set_password(form.password.data)
+        user.terms_accepted_at = datetime.now(UTC)
+        user.terms_version = current_app.config["TERMS_VERSION"]
+
+        db.session.add(user) 
+        db.session.commit() 
+        login_user(user)
+        flash("Welcome to FirstGigs!", "success")
+        return redirect(_home_for(user))
+    return render_template("auth/register.html", form=form)
+
+
+
 #@bp.route("/")
 
 
