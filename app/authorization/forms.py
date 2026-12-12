@@ -63,7 +63,12 @@ class RegistrationForm(FlaskForm):
     )
 def validate_email(self,  field:StringField) -> None: 
     """Rejects enmails already registered.
-    
+
+    Args: 
+        field: The email field. 
+
+    Raises: 
+        ValidationError: when an email is already registered. 
     """
     existing = db.session.scalar(db.select(models.User).where(models.User.email == field.data))
     if existing is not None: 
@@ -73,5 +78,22 @@ def validate_email(self,  field:StringField) -> None:
 ## forgot pw??
 
 def validate(self, extra_validators=None) -> bool: 
-    pass 
+    """Validates form, once user agrees to terms. 
+
+    Age rules here, rather than validate_age_of_birth: 
+    Optional() skips the method, for an empty field. 
+
+    """
+    valid = super().validate(extra_validators) 
+    if (self.role.data != models.User.ROLE_SEEKER
+        or self.date_of_birth.errors): 
+        return valid 
+    
+    error = self._date_of_birth_error() 
+    if error: 
+        self.date_of_birth.errors =[*self.date_of_birth.errors, error]
+        return False 
+    return valid 
+
+
 
