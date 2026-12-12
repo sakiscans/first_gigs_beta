@@ -22,5 +22,11 @@ def role_required(*roles: str) -> Callable[[_View], _View]:
         @functools.wraps(view)
         def wrapped(*args: Any, **kwargs: Any) -> Any: 
             if not current_user.is_authenticated: 
-                return login_manager.unathorized() 
+                return login_manager.unathorized()
+            if current_user.role not in roles: 
+                abort(403)
+            return view(*args, **kwargs)
+        return wrapped 
+    return decorator 
+
             
