@@ -69,7 +69,31 @@ def register() -> str | Response:
 
 
 
-#@bp.route("/")
+@bp.route("/login", methods=["GET","POST"])
+def login() -> str | Response: 
+    """Shows/processes login procedure"""
+    if current_user.is_authenticated: 
+        return redirect(_home_for(current_user))
+    form = forms.LoginForm() 
+    if form.validate_on_submit(): 
+        user = db.session.scalar(
+            db.select(models.User).where(models.User.email == form.email.data)
+        )
+    if (
+        user is None 
+        or not user.is_active 
+        or not user.check_password(form.password.data)
+    ): 
+        flash("Incorrect email or password.", "error")
+    else: 
+        login_user(user)
+        next_url = request.args.get("next")
+        if _is_safe_next(next_url): 
+            return redirect(next_url)
+        return redirect(_home_for(user))
+    return render_template("auth/login.html", form=form)
+
+
 
 
 #def index():
