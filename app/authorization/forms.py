@@ -119,3 +119,15 @@ def _date_of_birth_error(self) -> str| None:
 
     return None 
 
+class LoginForm(FlaskForm): 
+    """Log-in form """
+
+    email = StringField(
+        "Email", 
+        filers=[_normalize_email], 
+        validators=[validators.DataRequired()],
+    )
+    password = PasswordField(
+        "Password", 
+        validators=[validators.DataRequired(), validators.length(max=128)]
+    )
