@@ -28,3 +28,83 @@ def _dob_for_age(age: int) -> datetime.date:
     except ValueError: #possible leap year 
         birthday = today.replace(year=today.year - age, day=28)
     return birthday - datetime.timedelta(days=30)
+
+def _register_data(** overrides: str | None) -> dict[str, str]: 
+    """Build valid registration from the data. None= to omit field"""
+
+    data = { 
+        "role": "seeker", 
+        "email": "snorlax@gmail.com",
+        "password": PASSWORD, 
+        "date_of_birth": _dob_for_age(16).isoformat(), 
+        "terms": "y",
+    }
+    data.update(overrides)
+    return {key: value for key, value in data.items() if value is not None} 
+
+
+def _add_user(
+        app: flask.Flask, 
+        email: str, 
+        role: str, 
+        dob: datetime.date | None = None, 
+        is_active: bool = True, 
+) -> None: 
+    """does exactly what it's called. """
+    with app.app_context(): 
+        user = models.User(
+            email=email, role=role, date_of_birth=dob, is_active = is_active
+        )
+        user.set_password(PASSWORD)
+        db.session.add(user)
+        db.session.commit()
+
+
+def _make_seeker(
+        app: flask.Flask, 
+        email:str = "seeker@gmail.com", 
+        is_active: bool = True, 
+) -> None: 
+    """Est a mock job seeker. """
+    _add_user(app, email, "seeker", _dob_for_age(16), is_active)
+
+
+def _make_employer(app:flask.Flask, email: str = "mrboss@gmail.com") -> None: 
+    """Mock employer"""
+    _add_user(app, email, "employer")
+ 
+def _find_user(email: str) -> models.User | None: 
+    """email search"""
+    return db.session.scalar(db.select(models.User).filter_by(email=email))
+ 
+def _user_count(app:flask.Flask) -> int: 
+    """Returns the amount of existing users. """
+    with app.app_context(): 
+        return db.session.scalar( 
+            db.select(db.func.count()).select_from(models.User)
+        )
+def _login(client, email, password=PASSWORD, next_url=None): 
+    """Posts login form + optional next target. """
+    url = "/login" if next_url is None else f"/login?next={next_url}"
+    return client.post(url, data={"email": email, "password": password})
+
+def _assert_rejected(app: flask.Flask, response) -> None: 
+    """Confirms the form was shown again + no account was actually est."""
+    assert response.status_code == 200
+    assert _user_count(app) == 0
+
+#testing for regisration 
+
+def test_seeker_registers_and_lands_on_jobs_pages(app, client): 
+    dob = _dob_for_age(15)
+    data = _register_data(date_of_birth=dob.isoformat())
+
+    response = client.post("/register", data=data)
+
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/jobs")
+
+    with app.app_context(): 
+        user = _find_user("snorlax@gmail.com")
+        assert user.role == "seeker"
+        assert user.date_of_birth == dob

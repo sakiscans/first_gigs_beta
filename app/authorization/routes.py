@@ -54,7 +54,7 @@ def register() -> str | Response:
     form = forms.RegistrationForm()
     if form.validate_on_submit(): 
         user = models.User(email=form.email.data, role=form.role.data)
-        if user.role == models.user.ROLE_SEEKER: 
+        if user.role == models.User.ROLE_SEEKER: 
             user.date_of_birth = form.date_of_birth.data
         user.set_password(form.password.data)
         user.terms_accepted_at = datetime.now(UTC)
