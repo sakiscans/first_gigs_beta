@@ -58,7 +58,7 @@ class RegistrationForm(FlaskForm):
     terms = BooleanField(
         "I confirm I am at least 14 years old, that the information entered is accurate, and that I agree to the Terms of Service and Privacy Policy.", 
         validators=[
-            validators.DataRequired(message="You must accept terms to continue.")
+            validators.DataRequired(message="You must accept the terms to continue.")
         ]
     )
     def validate_email(self,  field:StringField) -> None: 
@@ -115,7 +115,7 @@ class RegistrationForm(FlaskForm):
         minimum = current_app.config["MIN_SIGNUP_AGE"]
 
         if age_groups.calculate_age(born, today) < minimum:
-            return f"You must be at least{minimum} years old to sign up."
+            return f"You must be at least {minimum} years old to sign up."
 
         return None 
 

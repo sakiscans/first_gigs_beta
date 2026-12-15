@@ -6,7 +6,7 @@ two types of users:
 
 
 design style: 
-    - intuitiveflask --app run run --debug
+    - intuitive  flask --app run run --debug
     - should NOT be intimidating to first time employees. 
     - something inbetween indeed/monkeytype
     "The design must be clean, modern, professional, and consistent with the FirstGigs brand."
