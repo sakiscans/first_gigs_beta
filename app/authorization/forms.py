@@ -29,7 +29,7 @@ class RegistrationForm(FlaskForm):
     "Sign up for SEEKERS and EMPLOYERS"
     role = RadioField(
         "I am a...", 
-        choice=[
+        choices=[
             (models.User.ROLE_SEEKER, "Job seeker"), 
             (models.User.ROLE_EMPLOYER, "Employer"), 
         ], 
@@ -124,7 +124,7 @@ class LoginForm(FlaskForm):
 
     email = StringField(
         "Email", 
-        filers=[_normalize_email], 
+        filters=[_normalize_email], 
         validators=[validators.DataRequired()],
     )
     password = PasswordField(

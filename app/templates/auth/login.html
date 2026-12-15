@@ -13,7 +13,7 @@
     {{ form.hidden_tag() }}
     {{ form.email.label }}
     {{ form.email(autocomplete="username", required=True) }}
-    {{ errrs(form.email) }}
+    {{ errors(form.email) }}
 
     {{ form.password.label }}
     {{ form.password(autocomplete="current-password", required=True) }}
@@ -22,7 +22,7 @@
     <button class="btn btn-primary btn-block" type="submit">Log in</button>
 </form>
 <p class="form-note"> 
-    New here? <a href="{{ url_for('main.register') }}">Sign up</a>
+    New here? <a href="{{ url_for('authorization.register') }}">Sign up</a>
     </p>
 </div>
 {% endblock %}
