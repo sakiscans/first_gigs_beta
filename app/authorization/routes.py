@@ -65,6 +65,9 @@ def register() -> str | Response:
         login_user(user)
         flash("Welcome to FirstGigs!", "success")
         return redirect(_home_for(user))
+    
+    if form.errors: 
+        print("REGISTER ERRORS:", form.errors)
     return render_template("auth/register.html", form=form)
 
 
