@@ -121,3 +121,7 @@ def test_14_is_accepted(app, client):
 def test_13_year_old_seeker_is_not_let_in_da_club(app, client):
     data = _register_data(date_of_birth = _dob_for_age(13).isoformat())
     _assert_rejected(app, client.post("/register", data=data))
+
+def test_seeker_must_provide_dob(app, client): 
+    data = _register_data(date_of_birth=None)
+    _assert_rejected(app, client.post("/register", data=data))
