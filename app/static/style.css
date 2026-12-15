@@ -390,6 +390,18 @@
     padding: 0; 
 }
 
+.form-card .check-row input {
+    accent-color: var(--navy); 
+    flex: none; 
+    height: 1.2rem;
+    margin-top: .2rem; 
+    width: 1.2rem; 
+}
+
+.form-card .check-row-span{ 
+    font-weight: 400;
+}
+
 .role-choice {
     display: flex;
     gap: 1.5rem; 

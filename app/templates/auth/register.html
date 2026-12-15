@@ -35,12 +35,11 @@
           <p class="hint"> Job seekers only. Used to show jobs you're eligable for. Never displayed publicly. </p>
 {{ errors (form.date_of_birth) }}
 
-<label class="check-row> 
-  {{ form.terms() }}
+<label class="check-row" for="terms"> 
+  {{ form.terms(id="terms", required=True) }}
   <span>{{ form.terms.label.text }} </span>
-</label?> 
+</label>
 {{ errors(form.terms) }}
-
       <button class="btn btn-primary btn-block" type="submit">Create account</button>
     </form>
     <p class="form-note">
