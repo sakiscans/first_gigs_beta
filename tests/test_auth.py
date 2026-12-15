@@ -197,3 +197,17 @@ def test_login_signs_seeker_in(app, client):
     assert response.headers["Location"].endswith("/jobs")
     assert client.get("/mygigs").status_code == 200 
 
+def test_wrong_password_and_unknown_email_are_identical(app, client):
+    _make_seeker(app)
+    wrong_password = _login(client, "seeker@example.com", "not-the-password")
+    unknown_email = _login(client, "noone@example.com")
+    for response in (wrong_password, unknown_email): 
+        assert response.status_code == 200
+        assert LOGIN_ERROR in response.data
+
+def test_inactive_account_isnt_gonna_log_in(app, client): 
+    _make_seeker(app, is_active=False)
+    response = _login(client, "seeker@example.com")
+    assert response.status_code == 200 
+    assert LOGIN_ERROR in response.data
+    assert client.get("/mygigs").status_code == 302 
