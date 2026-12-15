@@ -12,3 +12,6 @@ convention = "google"
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["D"]
 "migrations/*" = ["D", "E501"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true

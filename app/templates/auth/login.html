@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import errors %}
+{% block title %}Log in  FirstGigs{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Log in</h1>
+    <button class="btn btn-outline btn-block" type="button" disabled title="Tentative"> 
+        Continue with Google (Tentative)
+</button>
+<p class="divider">or</p>
+<form method="post"> 
+    {{ form.hidden_tag() }}
+    {{ form.email.label }}
+    {{ form.email(autocomplete="username", required=True) }}
+    {{ errors(form.email) }}
+
+    {{ form.password.label }}
+    {{ form.password(autocomplete="current-password", required=True) }}
+    {{ errors(form.password) }}
+
+    <button class="btn btn-primary btn-block" type="submit">Log in</button>
+</form>
+<p class="form-note"> 
+    New here? <a href="{{ url_for('authorization.register') }}">Sign up</a>
+    </p>
+</div>
+{% endblock %}

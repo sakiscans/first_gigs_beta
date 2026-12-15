@@ -1,9 +1,11 @@
 from datetime import date
-import pytest 
-from sqlalchemy.exc import IntegrityError 
 
-from app.extensions import db 
+import pytest
+from sqlalchemy.exc import IntegrityError
+
+from app.extensions import db
 from app.models import User
+
 
 def test_password_is_hashed(app):  # pass
     user = User(
@@ -46,11 +48,11 @@ def test_age_calculator(app):  # pass
     assert user.age(on=date(2025, 6, 15)) == 15
 
 
-def test_duplicate_email_will_get_rejected(app): 
-    for _ in range(2): 
+def test_duplicate_email_will_get_rejected(app):
+    for _ in range(2):
         user = User(email="snorlax@example.com", role=User.ROLE_EMPLOYER)
         user.set_password("psyduck111")
         db.session.add(user)
-    with pytest.raises(IntegrityError): 
+    with pytest.raises(IntegrityError):
         db.session.commit()
     db.session.rollback()

@@ -6,7 +6,7 @@ two types of users:
 
 
 design style: 
-    - intuitive
+    - intuitive  flask --app run run --debug
     - should NOT be intimidating to first time employees. 
     - something inbetween indeed/monkeytype
     "The design must be clean, modern, professional, and consistent with the FirstGigs brand."
@@ -17,9 +17,10 @@ consider:
 
 
 planning: 
-        phase 1: foundation. base template. database. the annoying stuff
-                
+        phase 1: foundation. base template. database. the annoying stuff         
         phase 2: authorizations, logins/ roles, etc
+
+
         phase 3: profiles for job seekers .. 
         phase 4: employer profiles
         phase 5: job search/board

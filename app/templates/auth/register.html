@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import errors %}
+{% block title %}Sign up  FirstGigs{% endblock %}
+
+{% block content %}
+  <div class="form-card">
+    <h1>Create your account</h1>
+    <form method="post"> 
+      {{ form.hidden_tag() }}
+
+      <fieldset class="role-choice">
+        <legend>{{ form.role.label.text }} </legend>
+        {% for value, label in form.role.choices %}
+        <label><input type="radio" name="role" value="{{ value  }}" 
+          {% if form.role.data == value %}checked{% endif %}>
+          {{label}}
+          </label>l
+          {% endfor %}
+
+          </fieldset>
+
+          {{ errors(form.role) }}
+          {{ form.email.label }}
+          {{ form.email(autocomplete="email", required=True) }}
+          {{ errors(form.email) }}
+
+
+          {{ form.password.label }}
+          {{ form.password(autocomplete="new-password", minlength=8, required=True) }}
+          <p class="hint">At least 8 characters.</p>
+          {{ errors(form.password)}}
+
+          {{ form.date_of_birth.label }}
+          {{ form.date_of_birth() }}
+          <p class="hint"> Job seekers only. Used to show jobs you're eligable for. Never displayed publicly. </p>
+{{ errors (form.date_of_birth) }}
+
+<label class="check-row" for="terms"> 
+  {{ form.terms(id="terms", required=True) }}
+  <span>{{ form.terms.label.text }} </span>
+</label>
+{{ errors(form.terms) }}
+      <button class="btn btn-primary btn-block" type="submit">Create account</button>
+    </form>
+    <p class="form-note">
+      Already have an account? <a href="{{ url_for('authorization.login') }}">Log in</a>
+    </p>
+  </div>
+{% endblock %}

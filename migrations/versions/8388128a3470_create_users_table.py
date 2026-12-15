@@ -1,16 +1,16 @@
 """create users table
 
-Revision ID: b7d7345b9146
+Revision ID: 8388128a3470
 Revises:
-Create Date: 2026-12-01 17:23:44.756327
+Create Date: 2026-12-10 15:53:58.753223
 
 """
 
-import sqlalchemy as sa
 from alembic import op
+import sqlalchemy as sa
 
 # revision identifiers, used by Alembic.
-revision = "b7d7345b9146"
+revision = "8388128a3470"
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -28,9 +28,15 @@ def upgrade():
         sa.Column("email_verified", sa.Boolean(), nullable=False),
         sa.Column("is_active", sa.Boolean(), nullable=False),
         sa.Column("created_at", sa.DateTime(), nullable=False),
+        sa.Column("terms_accepted_at", sa.DateTime(), nullable=True),
+        sa.Column("terms_version", sa.String(length=30), nullable=True),
+        sa.Column("deletion_requested_at", sa.DateTime(), nullable=True),
         sa.CheckConstraint(
             "role != 'seeker' OR date_of_birth IS NOT NULL",
             name="ck_seeker_has_dob",
+        ),
+        sa.CheckConstraint(
+            "role IN ('seeker', 'employer', 'admin')", name="ck_user_role"
         ),
         sa.PrimaryKeyConstraint("id"),
     )

@@ -2,8 +2,6 @@
 
 {% block title %}My Gigs | FirstGigs{% endblock %}
 
-{% block nav %}{% include "_app_nav.html" %}{% endblock %}
-
 {% block content %}
 <section class="container page"> 
     <h1>My Gigs</h1>
@@ -13,7 +11,7 @@
         <article class="job-card">
             <div class="job-main"> 
                 <h3>{{ job. title }}</h3>
-                <p class="job-meta"> {{ job.company }} * Applied on DATE</p>
+                <p class="job-meta"> {{ job.company }} &middot; Applied on DATE</p>
             </div>
             <div class="job-actions">
                 {% if loop.first %}
@@ -24,6 +22,8 @@
                 <button class="link-button" type="button">Withdraw</button>
             </div>
         </article>
+        {% else %}
+        <p>You haven't applied to any jobs yet.</p>
         {% endfor %}
     </div>
     </section>
