@@ -40,6 +40,8 @@ def _register_data(** overrides: str | None) -> dict[str, str]:
         "terms": "y",
     }
     data.update(overrides)
+    unknown = overrides.keys() - data.keys()
+    assert not unknown, f"Unkown form fields: {unknown}"
     return {key: value for key, value in data.items() if value is not None} 
 
 
@@ -108,3 +110,14 @@ def test_seeker_registers_and_lands_on_jobs_pages(app, client):
         user = _find_user("snorlax@gmail.com")
         assert user.role == "seeker"
         assert user.date_of_birth == dob
+
+def test_14_is_accepted(app, client): 
+    data = _register_data(date_of_birth=_dob_for_age(14).isoformat())
+    response = client.post("/register", data=data)
+
+    assert response.status_code == 302
+    assert _user_count(app) == 1
+
+def test_13_year_old_seeker_is_not_let_in_da_club(app, client):
+    data = _register_data(date_of_birth = _dob_for_age(13).isoformat())
+    _assert_rejected(app, client.post("/register", data=data))
