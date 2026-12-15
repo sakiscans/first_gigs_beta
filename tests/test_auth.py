@@ -125,3 +125,63 @@ def test_13_year_old_seeker_is_not_let_in_da_club(app, client):
 def test_seeker_must_provide_dob(app, client): 
     data = _register_data(date_of_birth=None)
     _assert_rejected(app, client.post("/register", data=data))
+
+def test_future_dob_is_rejected(app, client): 
+    future = datetime.date.today() + datetime.timedelta(days=365)
+    data = _register_data(date_of_birth=future.isoformat())
+    _assert_rejected(app, client.post("/register", data=data))
+
+def test_employers_need_not_to_provide_bday(app, client): 
+    data = _register_data(
+        role="employer", email="mrboss@gmail.com", date_of_birth=None
+    )
+
+    response = client.post("/register", data=data)
+    assert response.status_code == 302 
+    with app.app_context(): 
+        user = _find_user("mrboss@gmail.com")
+        assert user.role == "employer"
+        assert user.date_of_birth is None
+
+@pytest.mark.parametrize("role",["admin", "superuser"])
+def test_cannot_register_with_unknown_or_admin_role(app, client, role): 
+    data = _register_data(role=role)
+    _assert_rejected(app, client.post("/register", data=data))
+
+
+def test_terms_must_be_accepted_to_cont(app, client): 
+    data = _register_data(terms=None)
+    _assert_rejected(app, client.post("/register", data=data))
+
+def test_terms_acceptance_is_recorded(app, client): 
+    client.post("/register", data=_register_data())
+    with app.app_context(): 
+        user = _find_user("snorlax@gmail.com")
+        assert user.terms_accepted_at is not None 
+        assert user.terms_version == app.config["TERMS_VERSION"]
+
+def test_duplicate_emails_are_rejected(app, client): 
+    _make_seeker(app, email="snorlax@gmail.com")
+    response = client.post(
+        "/register", data = _register_data(email="SNORLAX@gmail.com")
+
+    )
+    assert response.status_code == 200 
+    assert _user_count(app) == 1
+
+def test_email_is_stored_in_lowercase(app, client): 
+    client.post("/register", data=_register_data(email="SnorLax@gmail.COM"))
+    with app.app_context(): 
+        assert _find_user("snorlax@gmail.com") is not None
+
+def test_password_requirement_length_is_met(app, client): 
+    data = _register_data(password="short")
+    _assert_rejected(app, client.post("/register", data=data))
+
+
+def test_password_stored_hash(app, client): 
+    client.post("/register", data=_register_data())
+    with app.app_context(): 
+        user = _find_user("snorlax@gmail.com")
+        assert PASSWORD not in user.password_hash 
+        assert user.check_password(PASSWORD)
