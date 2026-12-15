@@ -108,4 +108,7 @@ def load_user(user_id: str) -> User | None:
     Returns:
         Corresponding user if exists, None, alternatively.
     """
-    return db.session.get(User, int(user_id))
+    user = db.session.get(User, int(user_id))
+    if user is None or not user.is_active: 
+        return None 
+    return user 

@@ -184,6 +184,18 @@ def test_terms_acceptance_is_recorded(app, client):
         assert user.terms_version == app.config["TERMS_VERSION"]
 
 
+def test_deactivated_user_signed_out(app, client): 
+    _make_seeker(app)
+    _login(client, SEEKER_EMAIL)
+    assert client.get("/mygigs").status_code == 200
+
+    user = _find_user(SEEKER_EMAIL)
+    user.is_active = False
+    db.session.commit()
+
+    assert client.get("/mygigs").status_code == 302 
+
+
 def test_duplicate_emails_are_rejected(app, client):
     _make_seeker(app, email="snorlax@gmail.com")
     response = client.post(
