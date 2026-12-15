@@ -6,7 +6,7 @@
     <title>{% block title%}FirstGigs{% endblock %}</title>
     <link rel="icon" href="{{ url_for('static', filename='img/logo.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> 
-    <script src="{{ url_for('static', filename='prototype.js') }}" defer></script>"
+    <script src="{{ url_for('static', filename='prototype.js') }}" defer></script>
 </head>
 <body> 
     <header class="site-header">
@@ -15,7 +15,6 @@
             <img class="logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="Firstgigs">
         </a>
         <nav class="nav" aria-label="Main Navigation"> 
-            {% block nav %}
                 {% if current_user.is_authenticated %}
                     {% include "_app_nav.html" %}
                 {% else %}
@@ -25,7 +24,6 @@
             <a href ="{{url_for('authorization.login') }}">Log in</a>
             <a class="btn btn-primary btn-small" href="{{ url_for('authorization.register') }}">Sign up</a>
             {% endif %}
-            {% endblock %}
         </nav>
     </div>
     </header>

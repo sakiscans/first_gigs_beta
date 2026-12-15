@@ -9,6 +9,9 @@
     <form data-prototype>
         <label for="display">Display name</label>
         <input id="display" type="text" placeholder="e.g. Jane Doe"> 
+        <p class="hint">
+            Your full name.
+        </p>
         <label for="intro">About you</label>
         <textarea id="intro" rows="3" placeholder="A short intro for employers"></textarea>
 
@@ -29,6 +32,8 @@
         <label for="permit">Work permit / working papers</label>
         <select id="permit"> 
             <option>I have working papers.</option>
+            <option>I don't have working papers yet.</option>
+            <option>I'm not sure. </option>
             </select>
 
         <button class="btn btn-primary" type="submit">Save profile</button>

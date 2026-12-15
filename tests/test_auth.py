@@ -256,3 +256,19 @@ def test_logout_actually_signs_ppl_out(app, client):
 
     assert response.status_code == 302 
     assert client.get("/mygigs").status_code == 302
+
+#ROLE ACCESS 
+@pytest.mark.parametrize("path", ["/mygigs", "/profile"])
+def test_logged_goes_to_login(client, path): 
+    response = client.get(path)
+    assert response.status_code == 302 
+    assert "/login" in response.headers["Location"]
+
+@pytest.mark.parametrize("path", ["/mygigs", "/profile"])
+def test_employer_gets_friendly_403_seeker_pages(app, client, path): 
+    _make_employer(app)
+    _login(client, EMPLOYER_EMAIL)
+
+    response = client.get(path)
+    assert response.status_code == 403 
+    assert "text/html" in response.content_type
