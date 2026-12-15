@@ -211,3 +211,48 @@ def test_inactive_account_isnt_gonna_log_in(app, client):
     assert response.status_code == 200 
     assert LOGIN_ERROR in response.data
     assert client.get("/mygigs").status_code == 302 
+
+def test_login_follows_safe_url(app, client): 
+    _make_seeker(app)
+
+    response = _login(client, SEEKER_EMAIL, next_url="/profile")
+
+    assert response.headers["Location"].endswith("/profile")
+
+def test_signed_in_user_leaves_the_login_page(app, client): 
+    _make_seeker(app)
+    _login(client, SEEKER_EMAIL)
+    assert client.get("/login").status_code == 302 
+
+@pytest.mark.parametrize(
+    "next_url", ["https://memento.mori/", "//memento.mori"]
+)
+def test_login_ignores_unsafe_url(app, client, next_url): 
+    _make_seeker(app)
+    response = _login(client, SEEKER_EMAIL, next_url=next_url)
+
+    assert response.status_code == 302
+    assert "memento.mori" not in response.headers["Location"]
+
+def test_signed_in_user_redirected_away_from_login(app, client): 
+    _make_seeker(app)
+    _login(client, SEEKER_EMAIL)
+    assert client.get("/login").status_code == 302
+
+#LOGOUT TESTING 
+
+def test_logout_rejects_get_requests(app, client): 
+    _make_seeker(app)
+    _login(client, SEEKER_EMAIL)
+
+    assert client.get("/logout").status_code == 405 
+    assert client.get("/mygigs").status_code == 200 
+
+def test_logout_actually_signs_ppl_out(app, client): 
+    _make_seeker(app)
+    _login(client, SEEKER_EMAIL) 
+
+    response = client.post("/logout")
+
+    assert response.status_code == 302 
+    assert client.get("/mygigs").status_code == 302
