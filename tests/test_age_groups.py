@@ -3,6 +3,22 @@ from app import age_groups
 from app.age_groups import AgeGroup
 import pytest
 
+@pytest.mark.parametrize(
+        "age, expected",
+        [
+            (13, None), 
+            (14, AgeGroup.TEEN_14_15), 
+            (15, AgeGroup.TEEN_14_15), 
+            (16, AgeGroup.TEEN_16_17), 
+            (17, AgeGroup.TEEN_16_17), 
+            (18, AgeGroup.ADULT), 
+            (40, AgeGroup.ADULT),
+        ]
+)
+
+def test_age_boundries(age, expected): 
+    assert age_groups.age_group_for(age) == expected 
+
 def test_age_counts_in_whole_years_when_calculated(): 
     born = datetime.date(2005, 10, 6)
     assert age_groups.calculate_age(born, datetime.date(2026, 12, 10)) == 21
