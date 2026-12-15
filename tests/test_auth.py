@@ -7,7 +7,8 @@ from app.extensions import db
 
 PASSWORD = "merp-merp-borp"
 LOGIN_ERROR = b"Incorrect email or password." #check.. make sure this is the right msg 
-
+SEEKER_EMAIL = "snorlax@gmail.com"
+EMPLOYER_EMAIL = "mrboss@gmail.com"
 #testing layers rn of age 
 def _dob_for_age(age: int) -> datetime.date: 
     """Returns DOB for someone who is 'age'. 
@@ -64,14 +65,14 @@ def _add_user(
 
 def _make_seeker(
         app: flask.Flask, 
-        email:str = "seeker@gmail.com", 
+        email:str = SEEKER_EMAIL,
         is_active: bool = True, 
 ) -> None: 
     """Est a mock job seeker. """
     _add_user(app, email, "seeker", _dob_for_age(16), is_active)
 
 
-def _make_employer(app:flask.Flask, email: str = "mrboss@gmail.com") -> None: 
+def _make_employer(app:flask.Flask, email: str = EMPLOYER_EMAIL) -> None: 
     """Mock employer"""
     _add_user(app, email, "employer")
  
@@ -185,3 +186,14 @@ def test_password_stored_hash(app, client):
         user = _find_user("snorlax@gmail.com")
         assert PASSWORD not in user.password_hash 
         assert user.check_password(PASSWORD)
+
+
+#LOGIN TESTING 
+
+def test_login_signs_seeker_in(app, client): 
+    _make_seeker(app)
+    response = _login(client, SEEKER_EMAIL)
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/jobs")
+    assert client.get("/mygigs").status_code == 200 
+

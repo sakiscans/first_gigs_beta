@@ -96,3 +96,14 @@ def login() -> str | Response:
 
 
 
+@bp.route("/logout", methods=["POST"])
+@login_required
+def logout() -> Response: 
+    """Signs user out. Post only. Stray links/images do not have this power.
+
+    Returns: 
+        Redirect to home screen. 
+    """
+    logout_user() 
+    flash("You have been signed out.", "success")
+    return redirect(url_for("main.index"))
