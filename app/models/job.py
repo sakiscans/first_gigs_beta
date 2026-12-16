@@ -82,4 +82,38 @@ class Job(db.Model):
         db.DateTime, nullable=False, default=lambda: datetime.now(UTC)
         )
     
+    updated_at = db.Column(
+        db.DateTime, 
+        nullable=False, 
+        default=lambda: datetime.now(UTC), 
+        onupdate=lambda: datetime.now(UTC),
+    )
+    
+    posted_add = db.Column(db.DateTime)
 
+    business = db.relationship(
+        "Business", backref=db.backref("jobs", lazy="dynamic")
+    )
+
+    @classmethod 
+    def open_select(cls, on:date) -> Select: 
+        """Building query for jobs that seekers have authorization to see 
+        If a job: 
+            is live, 
+            its deadine has not passed, 
+            its business has been approved, 
+            business owner's account is active, 
+        
+        then it is visible 
+        """
+        return (
+            db.select(cls)
+            .join(Business, cls.business_id == Business.id)
+            .join(User, Business.owner_id == User.id)
+            .where(cls.status == cls.STATUS_ACTIVE)
+            .where (
+                Business.verifiaction_status == Business.VERIFICATION_APPROVED
+            )
+            .where(User.is_active.is_(True))
+            .where(db.or_(cls.deadline.is_(None), cls.deadline >= on))
+        )
