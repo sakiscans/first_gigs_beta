@@ -14,7 +14,7 @@ class Job(db.Model):
     __tablename__ = "jobs"
     __table_args__ = (
         db.CheckConstraint(
-            "status IN ('draft', 'pending_review', 'active', 'paused, " \
+            "status IN ('draft', 'pending_review', 'active', 'paused, " 
             "'closed', 'expired', 'removed')", 
             name="ck_job_status",
         ),
@@ -38,48 +38,48 @@ class Job(db.Model):
 
     STATUS_LABELS = {
         STATUS_DRAFT: "Draft", 
-            STATUS_PENDING_REVIEW: "Awaiting review", 
-            STATUS_ACTIVE: "Live", 
-            STATUS_PAUSED: "Paused", 
-            STATUS_CLOSED: "Closed", 
-            STATUS_EXPIRED: "Expired", 
-            STATUS_REMOVED: "Removed",
+        STATUS_PENDING_REVIEW: "Awaiting review", 
+        STATUS_ACTIVE: "Live", 
+        STATUS_PAUSED: "Paused", 
+        STATUS_CLOSED: "Closed", 
+        STATUS_EXPIRED: "Expired", 
+        STATUS_REMOVED: "Removed",
         }
 
-        EMPLOYMENT_PART_TIME = "part_time"
-        EMPLOYMENT_FULL_TIME = "full_time"
-        EMPLOYMENT_SEASONAL = "seasonal"
-        EMPLOYMENT_ONE_TIME = "one_time"
+    EMPLOYMENT_PART_TIME = "part_time"
+    EMPLOYMENT_FULL_TIME = "full_time"
+    EMPLOYMENT_SEASONAL = "seasonal"
+    EMPLOYMENT_ONE_TIME = "one_time"
 
-        EMPLOYMENT_LABELS = {
-            EMPLOYMENT_PART_TIME = "Part-time",
-            EMPLOYMENT_FULL_TIME = "Full-time",
-            EMPLOYMENT_SEASONAL = "Seasonal",
-            EMPLOYMENT_ONE_TIME = "One-time gig",
+    EMPLOYMENT_LABELS = {
+        EMPLOYMENT_PART_TIME: "Part-time",
+        EMPLOYMENT_FULL_TIME: "Full-time",
+        EMPLOYMENT_SEASONAL: "Seasonal",
+        EMPLOYMENT_ONE_TIME: "One-time gig",
         }
 
-        id = db.Column(db.Integer, primary_key=True)
-        business_id = db.Column(
-            db.Integer, db.ForeignKey("businesses.id"), nullable=False, index=True
+    id = db.Column(db.Integer, primary_key=True)
+    business_id = db.Column(
+        db.Integer, db.ForeignKey("businesses.id"), nullable=False, index=True
         )
 
-        title = db.Column(db.String(120), nullable=False)
-        description =  (db.Column(db.Text, nullable=False))
-        responsibilites = db.Column(db.Text, nullable=False)
-        skills = db.Column(db.Text)
-        min_age = db.Column(db.Integer, nullable=False)
-        pay_min_cents = db.Column(db.Integer)
-        pay_max_cents = db.Column(db.Integer)
-        schedule = db.Column(db.String(200), nullable=False)
-        employment_type = db.Column(db.String(20), nullable=False)
-        experience_required = db.Column(db.Boolean, nullable=False)
-        category = db.Column(db.String(60), nullable=False)
-        deadline = db.COlumn(db.Date)
-        status = db.Column(
-            db.String(20), nullable=False, default=STATUS_DRAFT, index=True
-        )
-        created_at = db.Column(
-            db.DateTime, nullable=False, default=lambda: datetime.now(UTC)
+    title = db.Column(db.String(120), nullable=False)
+    description =  (db.Column(db.Text, nullable=False))
+    responsibilites = db.Column(db.Text, nullable=False)
+    skills = db.Column(db.Text)
+    min_age = db.Column(db.Integer, nullable=False)
+    pay_min_cents = db.Column(db.Integer)
+    pay_max_cents = db.Column(db.Integer)
+    schedule = db.Column(db.String(200), nullable=False)
+    employment_type = db.Column(db.String(20), nullable=False)
+    experience_required = db.Column(db.Boolean, nullable=False)
+    category = db.Column(db.String(60), nullable=False)
+    deadline = db.COlumn(db.Date)
+    status = db.Column(
+        db.String(20), nullable=False, default=STATUS_DRAFT, index=True
+    )
+    created_at = db.Column(
+        db.DateTime, nullable=False, default=lambda: datetime.now(UTC)
         )
     
 
