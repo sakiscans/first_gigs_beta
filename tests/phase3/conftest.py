@@ -75,7 +75,7 @@ def make_job():
     def make(business, **overrides): 
         counter["n"] += 1 
         values = dict(
-            business_id=business_id,
+            business_id=business.id,
             title=f"Barista {counter['n']}", 
             description="Make mango bingsoo and greet customers!",
             responsibilites="Take orders, make bingsooo, drinks, and keep the area clean.",
