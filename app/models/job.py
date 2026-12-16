@@ -14,7 +14,7 @@ class Job(db.Model):
     __tablename__ = "jobs"
     __table_args__ = (
         db.CheckConstraint(
-            "status IN ('draft', 'pending_review', 'active', 'paused, " 
+            "status IN ('draft', 'pending_review', 'active', 'paused', " 
             "'closed', 'expired', 'removed')", 
             name="ck_job_status",
         ),
@@ -89,7 +89,7 @@ class Job(db.Model):
         onupdate=lambda: datetime.now(UTC),
     )
     
-    posted_add = db.Column(db.DateTime)
+    posted_at = db.Column(db.DateTime)
 
     business = db.relationship(
         "Business", backref=db.backref("jobs", lazy="dynamic")
@@ -137,7 +137,7 @@ class Job(db.Model):
     
     def status_label(self, on: date) -> str: 
         """returns status text, ie 'live' """
-        return self.STATUS_LABELS[self.displaly_status(on)]
+        return self.STATUS_LABELS[self.display_status(on)]
     
     @property 
     def employment_label(self) -> str: 
