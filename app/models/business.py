@@ -24,4 +24,31 @@ class Business(db.Model):
     VERIFICATION_APPROVED = "approved"
     VERIFICATION_REJECTED = "rejected"
 
-    
+
+    id = db.Column(db.Integer, primary_key=True)
+    owner_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    name = db.Column(db.String(120), nullable=False)
+    category = db.Column(db.String(60), nullable=False)
+    city = db.Column(db.String(80), nullable=False)
+    state = db.Column(db.String(2), nullable=False)
+    zip_code = db.Column(db.String(10), nullable=False)
+
+    description=db.Column(db.Text)
+    contact_email = db.Column(db.String(255))
+    contact_phone = db.Column(db.String(30))
+
+    verification_status = db.Column(
+        db.String(20), nullable=False, default=VERIFICATION_PENDING 
+
+    )
+
+    owner = db.relationship(
+        "User", backref=db.backref("business", uselist=False)
+    )
+
+    @property  
+    def is_verified(self) -> bool: 
+        """Returns true if admin approves. """
+        return self.verification_status == self.VERIFICATION_APPROVED
+                    
+
