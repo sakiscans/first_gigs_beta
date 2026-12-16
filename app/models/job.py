@@ -74,7 +74,7 @@ class Job(db.Model):
     employment_type = db.Column(db.String(20), nullable=False)
     experience_required = db.Column(db.Boolean, nullable=False)
     category = db.Column(db.String(60), nullable=False)
-    deadline = db.COlumn(db.Date)
+    deadline = db.Column(db.Date)
     status = db.Column(
         db.String(20), nullable=False, default=STATUS_DRAFT, index=True
     )
@@ -159,5 +159,85 @@ class Job(db.Model):
     def pay_max(self) -> decimal.Decimal | None: 
         """same thing as above lol. """
         return self._dollars(self.pay_max_cents)
+    
+    @property 
+    def pay_display(self) -> str: 
+        """return pay as text """
+        low, high = self.pay_min, self.pay_max
+        if low is None and high is None: 
+            return "Pay not listed"
+        if low is None: 
+            return f"Up to ${high:,.2f}/hr"
+        if high is None or high == low: 
+            return f"${low:,.2f}/hr"
+        return f"${low:,.2f}-${high:,.2f}/hr"
+    
+    @property 
+    def can_edit(self) -> bool: 
+        """returns true of employer can edit job still"""
+        return self.status in ( 
+            self.STATUS_DRAFT, 
+            self.STATUS_PENDING_REVIEW, 
+            self.STATUS_ACTIVE, 
+            self.STATUS_PAUSED,
+        )
+        
+    @property 
+    def can_publish(self) -> bool: 
+        """True for draft/paused job"""
+        return self.status in (self.STATUS_DRAFT, self.STATUS_PAUSED)
+    
+    @property 
+    def can_pause(self) -> bool: 
+        """true for live job"""
+        return self.status == self.STATUS_ACTIVE
+    
+    @property 
+    def can_close(self) -> bool: 
+        """true if job not ended already"""
+        return self.status in (
+            self.STATUS_DRAFT, 
+            self.STATUS_PENDING_REVIEW, 
+            self.STATUS_ACTIVE, 
+            self.STATUS_PAUSED,
+        )
+    
+    @property 
+    def can_delete(self) -> bool: 
+        """trye if job can be permanently deleted, this only applies to jobs that never went live. 
+        a job that has like applicants will get closed instead, and firstgigs removing a job is mostly just like
+        moderation record stuff """
+        return self.status != self.STATUS_REMOVED and self.posted_at is None 
+    
+    @property
+    def publish(self, on: date) -> None: 
+        """draft or paused job live is sent .. reviewing if unverified n stuff """
+        if not self.can_publish: 
+            raise ValueError("Only drafts and paused drafts can be published.")
+        if self.deadline is not None and self.deadline < on: 
+            raise ValueError(
+                "The application deadline has passed. Edit the deadline first."
+    
+            )
+        if self.business.is_verified: 
+            self.status = self.STATUS_ACTIVE 
+            if self.posted_at is None: 
+                self.posted_at = datetime.now(UTC)
+            else: 
+                self.status = self.STATUS_PENDING_REVIEW
+    
+    def pause(self) -> None: 
+        """ hide live job without ending """
+        if not self.can_pause: 
+            raise ValueError("Only live jobs can be paused.")
+        self.status = self.STATUS_PAUSED
+
+    def close(self) -> None: 
+        """end job , it stops accepting applications. """
+        if not self.can_close: 
+            raise ValueError("This job has already ended.")
+        self.status = self.STATUS_CLOSED 
+
+
 
 
