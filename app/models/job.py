@@ -116,4 +116,48 @@ class Job(db.Model):
             )
             .where(User.is_active.is_(True))
             .where(db.or_(cls.deadline.is_(None), cls.deadline >= on))
-        )
+        ) 
+    def is_open(self, on: date) -> bool: 
+        """True if seekers can view + apply to the job """
+        if self.status != self.STATUS_ACTIVE: 
+            return False 
+        if self.deadline is not None and self.deadline < on: 
+            return False 
+        return self.business.is_verified and self.business.owner.is_active 
+    
+    def display_status(self, on:date) -> str: 
+        """return status to show. late live jobs are expired"""
+        if ( 
+            self.status == self.STATUS_ACTIVE
+            and self.deadline is not None 
+            and self.deadline < on
+        ): 
+            return self.STATUS_EXPIRED
+        return self.status 
+    
+    def status_label(self, on: date) -> str: 
+        """returns status text, ie 'live' """
+        return self.STATUS_LABELS[self.displaly_status(on)]
+    
+    @property 
+    def employment_label(self) -> str: 
+        """return employment type"""
+        return self.EMPLOYMENT_LABELS[self.employment_type]
+    
+    @staticmethod 
+    def _dollars(cents: int | None) -> decimal.Decimal | None:
+        if cents is None: 
+            return None 
+        return decimal.Decimal(cents) / 100 
+    
+    @property 
+    def pay_min(self) -> decimal.Decimal | None: 
+        """return lowest hourly pay in $$, or none"""
+        return self._dollars(self.pay_min_cents)
+    
+    @property 
+    def pay_max(self) -> decimal.Decimal | None: 
+        """same thing as above lol. """
+        return self._dollars(self.pay_max_cents)
+
+
