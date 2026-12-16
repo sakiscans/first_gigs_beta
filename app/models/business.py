@@ -8,6 +8,18 @@ class Business(db.Model):
     Public pages can show name/categor/desc/location(city, state)
     Contact remains private 
 
+    id: Primary key 
+    owner_id: The employer who owns business 
+    name: Business name 
+    category: Business category, ie) Food Service
+    city: City business is located in 
+    state: Two-letter state code, for youth-labor rules. 
+    zip_code: ZIP code, for distance search later 
+    description: Short desc, optional 
+    contact_email: Private contact email. NEVER displayed publicly 
+    contact_phone: Private contact phone ALSO!! NEVER displayed publicly 
+    verification_status: pending/approved/rejected
+    created_at: When profile was est. 
     """
     __tablename__ = "businesses"
     __table_args__ = (
@@ -50,5 +62,10 @@ class Business(db.Model):
     def is_verified(self) -> bool: 
         """Returns true if admin approves. """
         return self.verification_status == self.VERIFICATION_APPROVED
+    
+    @property 
+    def location(self) ->str: 
+        """Returns public location. ie) "Los Angeles, CA" """
                     
+        return f"{self.city}, {self.state}"
 
