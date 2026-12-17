@@ -2,7 +2,7 @@ import decimal
 import re 
 from flask import current_app 
 from flask_wtf import FlaskForm 
-from wtforms import fiends, validators
+from wtforms import fields, validators
 
 from app import categories, dates, models 
 from app.extensions import db 
@@ -275,4 +275,28 @@ class JobForm(FlaskForm):
         if value.as_tuple().exponent < -2: 
             raise validators.ValidationError("use at most two decimal places.")
         
-        
+
+    def validate_pay_min(self, field): 
+        """Checks lowest pay is an actual dollar amount."""
+        self._validate_pay(field)
+    
+    def validate_pay_max(self, field): 
+        """Ensures the highest pay is not below the lowest."""
+        self._validate_pay(field)
+        low = self.pay_min.data
+        high = field.data 
+        if ( 
+            low is not None 
+            and high is not None 
+            and low.is_finite()
+            and high.is_finite()
+            and high < low
+        ): 
+            raise validators.ValidationError(
+                "The highest pay cannot be less than the lowest pay."
+            )
+    
+    def validate_deadline(self, field): 
+        """Rejects a deadline that has since passed. """
+        if field.data is not None and field.data < dates.today(): 
+            raise validators.ValidationError("The deadline cannot be a past date.")
