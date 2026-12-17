@@ -112,7 +112,7 @@ class Job(db.Model):
             .join(User, Business.owner_id == User.id)
             .where(cls.status == cls.STATUS_ACTIVE)
             .where (
-                Business.verifiaction_status == Business.VERIFICATION_APPROVED
+                Business.verification_status == Business.VERIFICATION_APPROVED
             )
             .where(User.is_active.is_(True))
             .where(db.or_(cls.deadline.is_(None), cls.deadline >= on))

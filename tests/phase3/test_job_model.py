@@ -115,3 +115,50 @@ class TestLifecycle:
         with pytest.raises(ValueError): 
             job.publish(TODAY)
     
+    def test_pause_then_republish_posted_at(
+            self, make_business, make_job
+    ): 
+        job = make_job(make_business())
+        first_posted = job.posted_at
+        job.pause()
+        assert job.status == "paused"
+        job.publish(TODAY)
+        assert job.status == "active"
+        assert job.posted_at == first_posted
+    
+    def test_pause_only_live(self, make_business, make_job): 
+        job = make_job(make_business(), status="draft")
+        with pytest.raises(ValueError): 
+            job.pause()
+        
+    
+    def test_close(self, make_business, make_job):
+        job = make_job(make_business())
+        job.close()
+        assert job.status == "closed"
+        with pytest.raises(ValueError): 
+            job.close()
+    
+    def test_late_live_job_display_expired(self, make_business, make_job): 
+        job = make_job(make_business(), deadline=TODAY - DAY)
+        assert job.display_status(TODAY) == "expired"
+        assert job.status_label(TODAY) == "Expired"
+
+    def test_delete_rules(self, make_business, make_job): 
+        business = make_business()
+        assert make_job(business, status="draft").can_delete 
+        assert make_job(business, status="pending_review").can_delete
+        assert not make_job(business, status="active").can_delete
+        assert not make_job(business, status="removed").can_delete
+
+
+class TestOpenSelect: 
+    def _open_ids(self): 
+        rows = db.session.scalars(models.Job.open_select(TODAY)).all()
+        return {job.id for job in rows}
+    
+    def test_live_job_is_open(self, make_business, make_job): 
+        job = make_job(make_business())
+        assert job.id in self._open_ids()
+        assert job.is_open(TODAY)
+
