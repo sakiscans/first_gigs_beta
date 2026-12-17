@@ -209,7 +209,7 @@ class Job(db.Model):
         moderation record stuff """
         return self.status != self.STATUS_REMOVED and self.posted_at is None 
     
-    @property
+    
     def publish(self, on: date) -> None: 
         """draft or paused job live is sent .. reviewing if unverified n stuff """
         if not self.can_publish: 
@@ -223,8 +223,8 @@ class Job(db.Model):
             self.status = self.STATUS_ACTIVE 
             if self.posted_at is None: 
                 self.posted_at = datetime.now(UTC)
-            else: 
-                self.status = self.STATUS_PENDING_REVIEW
+        else: 
+            self.status = self.STATUS_PENDING_REVIEW
     
     def pause(self) -> None: 
         """ hide live job without ending """

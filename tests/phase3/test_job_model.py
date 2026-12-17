@@ -59,3 +59,59 @@ class TestConstraints:
                 )
             )
         _expect_db_rejects(make)
+
+
+class TestPay: 
+    def test_pay_display(self, make_business, make_job): 
+        business=make_business()
+        job = make_job(business, pay_min_cents=1500, pay_max_cents=1800)
+        assert job.pay_display == "$15.00-$18.00/hr"
+    
+    def test_single_play(self, make_business, make_job): 
+        business = make_business()
+        job = make_job(business, pay_min_cents=1650)
+        assert job.pay_display == "$16.50/hr"
+    
+    def test_equal_pay_shows_once(self, make_business, make_job): 
+        business = make_business()
+        job = make_job(business, pay_min_cents=1500, pay_max_cents=1500)
+        assert job.pay_display == "$15.00/hr"
+
+    def test_no_pay(self, make_business, make_job): 
+        business = make_business()
+        assert make_job(business).pay_display == "Pay not listed"
+    
+    def test_only_max(self, make_business, make_job): 
+        business = make_business() 
+        job = make_job(business, pay_max_cents=2000)
+        assert job.pay_display == "Up to $20.00/hr"
+
+class TestLifecycle: 
+    def test_publish_verified_goes_live(self, make_business, make_job): 
+        job = make_job(make_business(verified=True), status="draft")
+        job.publish(TODAY)
+        assert job.status == "active"
+        assert job.posted_at is not None 
+    
+    def test_publish_unverified_goes_review(self, make_business, make_job): 
+        job = make_job(make_business(verified=False), status="draft")
+        job.publish(TODAY)
+        assert job.status == "pending_review"
+        assert job.posted_at is None 
+    
+    def test_publish_refuses_past_deadline(self, make_business, make_job):
+        job = make_job(
+            make_business(), status="draft", deadline=TODAY - DAY
+        )
+        with pytest.raises(ValueError): 
+            job.publish(TODAY)
+        assert job.status == "draft"
+
+    @pytest.mark.parametrize("status", ["active", "closed", "removed", "pending_review"])
+    def test_cannot_publish_from_other_states(
+        self, status, make_business, make_job
+    ): 
+        job = make_job(make_business(), status=status)
+        with pytest.raises(ValueError): 
+            job.publish(TODAY)
+    
