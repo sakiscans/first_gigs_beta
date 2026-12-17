@@ -161,4 +161,41 @@ class TestOpenSelect:
         job = make_job(make_business())
         assert job.id in self._open_ids()
         assert job.is_open(TODAY)
+    
+    @pytest.mark.parametrize(
+        "status", 
+        ["draft", "pending_review", "paused", "closed", "expired", "removed"],
+    )
+    def test_other_hidden_status(self, status, make_business, make_job): 
+        job = make_job(make_business(), status=status)
+        assert job.id not in self._open_ids()
+        assert not job.is_open(TODAY)
+    
+    def test_deadline_today_open_yesterday_is_not(
+            self, make_business, make_job
+    ): 
+        business = make_business()
+        today_job = make_job(business, deadline=TODAY)
+        late_job = make_job(business, deadline=TODAY - DAY)
+        ids = self._open_ids()
+
+        assert today_job.id in ids
+        assert late_job.id not in ids 
+        assert not late_job.is_open(TODAY)
+
+    def test_unverified_business_hidden(self, make_business, make_job): 
+        job = make_job(make_business(verified=False))
+        assert job.id not in self._open_ids()
+        assert not job.is_open(TODAY)
+
+    def test_suspened_owner_gets_hidden(self, make_user, make_business, make_job): 
+        owner = make_user()
+        job = make_job(make_business(owner=owner))
+        owner.is_active = False
+        db.session.commit()
+        assert job.id not in self._open_ids()
+        assert not job.is_open(TODAY)
+
+
+
 
