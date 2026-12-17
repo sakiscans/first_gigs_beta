@@ -136,4 +136,143 @@ class BusinessForm(FlaskForm):
 
 
 class JobForm(FlaskForm): 
-    """Create/edit job listing. """
+    """Create/edit job listing. 
+    Attr: 
+        business: Business the job belongs to, used for duplicate checks 
+        job: Job being edited, None when creating 
+    """
+
+    title = fields.StringField(
+        "Job title",
+        validators=[
+            validators.InputRequired(), 
+            validators.Length(min=3, max=120),
+            _no_contact_info,
+        ],
+    )
+    category = fields.SelectField(
+        "Category",
+        choices= _category_choices(), 
+        validators=[validators.DataRequired("Please choose a category.")],
+
+    )
+    employment_type = fields.SelectField(
+        "Job type",
+        choices=[("", "Select a type")]
+        + list(models.Job.EMPLOYMENT_LABELS.items()),
+        validators=[validators.DataRequired("Please choose a job type.")],
+
+    )
+
+    description = fields.TextAreaField(
+        "Description",
+        filters=[_strip], 
+        validators=[
+            validators.InputRequired(), 
+            validators.Length(min=20, max=3000),
+            _no_contact_info,
+        ],
+    )
+
+    responsibilities = fields.TextAreaField(
+        "What you'll do", 
+        filtesr=[_strip],
+        validators=[
+            validators.InputRequired(), 
+            validators.Length(min=10, max=2000),
+            _no_contact_info,
+        ],
+
+    ) 
+    
+    skills = fields.TextAreaField(
+        "Skills or requirements (optional)", 
+        filters =[_strip], 
+        validators=[
+            validators.Optional(), 
+            validators.Length(max=1000),
+            _no_contact_info,
+        ],
+    )
+
+    min_age = fields.IntegerField(
+        "Minimum age",
+        validators=[validators.InputRequired("Enter a minimum age.")],
+
+    )
+    experience_required = fields.BooleanField("Experience required")
+    schedule = fields.StringField(
+        "Schedule", 
+        filters=[_strip], 
+        validators=[
+            validators.InputRequired(), 
+            validators.Length(min=3, max=200),
+            _no_contact_info,
+        ],
+    )
+    
+    pay_min = fields.DecimalField(
+        "Lowest hourly pay ($, optional)", validators=[validators.Optional()]
+
+    )
+
+    pay_max = fields.DecimalField(
+        "Highest hourly pay ($, optional)", validators=[validators.Optional()]
+
+    )
+
+    deadline = fields.DateField(
+        "Apply by (optional)", validator=[validators.Optional()]
+    )
+
+    def __init__(self, *args, business=None, job=None, **kwargs): 
+        super().__init__(*args, **kwargs)
+        self.business = business 
+        self.job = job 
+    
+    def validate_title(self, field): 
+        """Rejects duplicate named listings from the same business."""
+
+        if self.business is None or not field.data: 
+            return 
+        
+        query = (
+            db.select(models.Job.id)
+            .where(models.Job.business_id == self.business.id)
+            .where(db.func.lower(models.Job.title) == field.data.lower())
+            .where(models.Job.status != models.Job.STATUS_REMOVED)
+        )
+
+        if self.job is not None: 
+            query = query.where(models.Job.id != self.job.id)
+        if db.session.scalar(query) is not None: 
+            raise validators.ValidationError(
+                "You already have a job listing with this title."
+            )
+    
+    def validate_min_age(self, field): 
+        """Maintains the minimum age within the allowed range."""
+        if field.data is None: 
+            return 
+        lowest = current_app.config["MIN_SIGNUP_AGE"]
+        if field.data < lowest or field.data > _MAX_JOB_MIN_AGE: 
+            raise validators.ValidationError(
+                f"Minimum age must be between {lowest} and {_MAX_JOB_MIN_AGE}."
+
+            )
+        
+    def _validate_pay(self, field): 
+        value = field.data 
+        if value is None: 
+            return 
+        if not value.is_finite(): 
+            raise validators.ValidationError("Enter a valid dollar amount.")
+        if value <= 0 or value > _MAX_HOURLY_PAY: 
+            raise validators.ValidationError(
+                f"Pay must be more than $0 and at most ${_MAX_HOURLY_PAY}."
+            )
+        
+        if value.as_tuple().exponent < -2: 
+            raise validators.ValidationError("use at most two decimal places.")
+        
+        
