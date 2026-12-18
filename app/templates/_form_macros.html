@@ -1,0 +1,43 @@
+{# macros for the employer and job-board pages. #}
+
+{% macro field(f, hint=None) %}
+  <div class="form-field">
+    {{ f.label }}
+    {{ f(**kwargs) }}
+    {% if hint %}<p class="field-hint">{{ hint }}</p>{% endif %}
+    {% for message in f.errors %}
+      <p class="field-error">{{ message }}</p>
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro post_button(url, label, css='btn btn-secondary btn-small') %}
+  <form class="inline-form" method="post" action="{{ url }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="{{ css }}" type="submit">{{ label }}</button>
+  </form>
+{% endmacro %}
+
+{% macro job_actions(job) %}
+  <a class="btn btn-secondary btn-small"
+     href="{{ url_for('employer.job_preview', job_id=job.id) }}">Preview</a>
+  {% if job.can_edit %}
+    <a class="btn btn-secondary btn-small"
+       href="{{ url_for('employer.job_edit', job_id=job.id) }}">Edit</a>
+  {% endif %}
+  {% if job.can_publish %}
+    {{ post_button(url_for('employer.job_publish', job_id=job.id),
+                   'Publish' if job.business.is_verified else 'Submit for review',
+                   'btn btn-primary btn-small') }}
+  {% endif %}
+  {% if job.can_pause %}
+    {{ post_button(url_for('employer.job_pause', job_id=job.id), 'Pause') }}
+  {% endif %}
+  {% if job.can_close %}
+    {{ post_button(url_for('employer.job_close', job_id=job.id), 'Close') }}
+  {% endif %}
+  {% if job.can_delete %}
+    <a class="btn btn-danger btn-small"
+       href="{{ url_for('employer.job_delete', job_id=job.id) }}">Delete</a>
+  {% endif %}
+{% endmacro %}

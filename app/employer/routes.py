@@ -99,6 +99,9 @@ def business():
     if existing is None and request.method == "GET": 
         form.contact_email.data = current_user.email 
 
+    if request.method == "POST" and not form.validate():
+        print("SENT:", repr(request.form.get("category")), "CHOICES:", form.category.choices)
+
     if form.validate_on_submit(): 
         record = existing 
         if record is None: 

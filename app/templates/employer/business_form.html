@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_form_macros.html" import field %}
+
+{% block title %}Your business | FirstGigs{% endblock %}
+
+{% block content %}
+<section class="page-wrap">
+  <div class="form-card form-wide">
+    <h1>{{ 'Edit your business' if business else 'Set up your business' }}</h1>
+    <p>Job seekers will see your name, category, description and city. Your contact email and phone stay private.</p>
+
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ field(form.name) }}
+      {{ field(form.category) }}
+      {{ field(form.city) }}
+      {{ field(form.state) }}
+      {{ field(form.zip_code) }}
+      {{ field(form.description, hint='Do not include phone numbers, emails or links.', rows=4) }}
+      {{ field(form.contact_email, hint='Only FirstGigs sees this.') }}
+      {{ field(form.contact_phone) }}
+      <button class="btn btn-primary" type="submit">Save business</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
