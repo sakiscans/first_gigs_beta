@@ -67,3 +67,7 @@ class TestAccess:
         response = login(make_user())
         assert response.status_code == 302 
         assert response.headers["Location"].endswith("/employer/")
+
+    def test_seeker_login_lands_on_job_board(self, client, make_user, login): 
+        response = login(make_user(role=models.User.ROLE_SEEKER))
+        assert response.headers["Location"].endswith("/jobs")
