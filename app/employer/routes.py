@@ -193,7 +193,7 @@ def job_edit(job_id: int):
         return redirect(url_for("employer.job_preview", job_id=job.id))
     return render_template("employer/job_form.html", form=form, job=job)
 
-@bp.route("/jobs/<int:job_id/publish", methods=["POST"])
+@bp.route("/jobs/<int:job_id>/publish", methods=["POST"])
 @decorators.role_required(_EMPLOYER)
 def job_publish(job_id: int): 
     """Publishes a job, sends it for review if the business is new."""

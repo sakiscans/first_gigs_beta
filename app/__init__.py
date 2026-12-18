@@ -37,8 +37,10 @@ def create_app(config_name="development"):
     from app import models  # noqa: F401
     from app.authorization import bp as authorization_bp
     from app.main import bp as main_bp
+    from app.employer import bp as employer_bp
 
     app.register_blueprint(authorization_bp)
+    app.register_blueprint(employer_bp)
     app.register_blueprint(main_bp)
     errors.register_error_handlers(app)
 
