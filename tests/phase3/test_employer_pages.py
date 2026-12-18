@@ -62,3 +62,8 @@ class TestAccess:
         for path in ["/employer/", "/employer/business", "/employer/jobs/new"]: 
             assert client.get(path).status_code == 403
         assert client.post("/employer/business", data=BUSINESS_DATA).status_code == 403
+
+    def test_employer_login_lands_on_dashboard(self, client, make_user, login): 
+        response = login(make_user())
+        assert response.status_code == 302 
+        assert response.headers["Location"].endswith("/employer/")

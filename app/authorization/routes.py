@@ -43,9 +43,9 @@ def _home_for(user: models.User) -> str:
     Returns:
         URL that gets sent to them
     """
-    if user.role == models.User.ROLE_SEEKER:
-        return url_for("main.jobs")
-    return url_for("main.index")
+    if user.role == models.User.ROLE_EMPLOYER:
+        return url_for("employer.dashboard")
+    return url_for("main.jobs")
 
 
 @bp.route("/register", methods=["GET", "POST"])

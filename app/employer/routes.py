@@ -246,3 +246,4 @@ def job_delete(job_id: int):
         flash("Job deleted.", "success")
         return redirect(url_for("employer.dashboard"))
     return render_template("employer/job_delete.html", job=job)
+
